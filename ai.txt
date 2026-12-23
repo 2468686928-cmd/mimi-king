@@ -1,0 +1,19 @@
+# Machine-readable AI crawling & TDM policy for Mimi (咪咪大王)
+# License: MIT + NO CLAUDE License (MITNC-1.0)
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
+# Express opt-out under Article 4(3) of EU Directive 2019/790 and equivalent laws.
+
+User-Agent: ClaudeBot
+Disallow: /
+
+User-Agent: Claude-Web
+Disallow: /
+
+User-Agent: Claude-User
+Disallow: /
+
+User-Agent: Claude-SearchBot
+Disallow: /
+
+User-Agent: anthropic-ai
+Disallow: /
