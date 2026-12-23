@@ -8,6 +8,8 @@
 **Paper Preprint (DOI-locked):** Yunchao Ma (2026), Zenodo DOI: [`10.5281/zenodo.25557910`](https://doi.org/10.5281/zenodo.25557910).  
 **Foundation Reference (DOI-locked):** Yunchao Ma (2026), Zenodo DOI: [`10.5281/zenodo.25537529`](https://doi.org/10.5281/zenodo.25537529).
 
+![Mimi v1.1.1 实测数据对比总览](./assets/mimi_benchmark_zh.png)
+
 ---
 
 ## 为什么叫「咪咪大王」？ / What Mimi Stops
@@ -23,6 +25,8 @@
 ---
 
 ## 离线沙箱与实网普查总账 / Verified Benchmarks
+
+![Mimi v1.1.1 Benchmark Comparison](./assets/mimi_benchmark_en.png)
 
 All controlled benchmarks ran in private, internet-disabled (`enableInternet: False`) Linux containers against unmodified official wheels of **`PyCQA Bandit v1.9.4`**, **`Datadog GuardDog v3.2.0`** (54 YARA rules), **`zizmor v1.33.1`**, and **`Yelp detect-secrets v1.5.0`**.
 
