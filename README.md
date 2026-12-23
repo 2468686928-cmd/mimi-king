@@ -1,8 +1,6 @@
-# Mimi v1.1.2-rc1 (coverage-fix release candidate)
+# 🐱 咪咪大王 · Mimi v1.1.2-rc2 (development candidate)
+> **Development candidate, not a stable release.** This branch extends strict coverage of recognized packaging metadata; independent review identified unresolved coverage and robustness regressions. Do not rely on this candidate as an installation gate. The benchmark tables below describe historical v1.1.1 results and are not rc2 claims. No release or merge is implied.
 
-This branch contains a coverage fix for bundled directories and incomplete scans. Regression tests passed on Linux; the full v1.1.1 benchmark has not been rerun for this candidate. The original benchmark below refers only to v1.1.1. The license is unchanged.
-
-# 🐱 咪咪大王 · Mimi v1.1.1
 
 > **专搞一切花里胡哨**  
 > Unified zero-dependency algebraic & AST guard for software supply chains, CI workflows, multi-commit git histories, and AI-agent Skill packages.

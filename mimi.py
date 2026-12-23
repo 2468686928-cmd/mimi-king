@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mimi (咪咪大王) v1.1.2-rc1 — 专搞一切花里胡哨
+"""Mimi (咪咪大王) v1.1.2-rc2 — 专搞一切花里胡哨
 
 Unified zero-dependency algebraic & AST supply-chain, CI workflow, git-history
 laundering, and AI-agent Skill security guard.
@@ -25,6 +25,8 @@ from __future__ import annotations
 import argparse
 import ast
 import base64
+import csv
+from email.parser import HeaderParser
 import hashlib
 import hmac
 import json
@@ -47,7 +49,7 @@ from urllib.parse import urlparse
 
 APP_NAME = "Mimi (咪咪大王)"
 APP_SLOGAN = "专搞一切花里胡哨 — Zero-Dependency Algebraic & AST Supply-Chain Guard"
-VERSION = "1.1.2-rc1"
+VERSION = "1.1.2-rc2"
 SPDX_LICENSE = "LicenseRef-MITNC-1.0"
 FOUNDATION_DOI = "10.5281/zenodo.25537529"
 
@@ -2490,6 +2492,60 @@ def _is_link_or_reparse(st: os.stat_result) -> bool:
         getattr(st, "st_file_attributes", 0) & getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0)
     )
 
+def _packaging_text_kind(rel: str) -> Optional[str]:
+    """Recognise only established text-only packaging artifacts by role.
+
+    All recognized content is still passed to the static analyzer, checked for
+    size, encoding and regular-file status. Unknown formats remain coverage gaps.
+    """
+    parts = rel.split("/")
+    name = parts[-1]
+    in_metadata = len(parts) > 1 and parts[-2].endswith((".dist-info", ".egg-info"))
+    if in_metadata and name in {"METADATA", "WHEEL", "RECORD", "PKG-INFO", "zip-safe", "not-zip-safe"}:
+        return name
+    if name == "PKG-INFO" and len(parts) <= 2:
+        return name
+    # These names are descriptive documentation, not executable bytecode.
+    # Only root/one-level source distributions or known dist-info locations.
+    doc_name = name.rsplit(".", 1)[0] if name.lower().endswith(".rst") else name
+    in_license_dir = len(parts) > 2 and parts[-2] == "licenses" and parts[-3].endswith(".dist-info")
+    if (len(parts) <= 2 or in_metadata or in_license_dir) and doc_name.upper() in {"LICENSE", "LICENCE", "COPYING", "NOTICE", "README", "AUTHORS", "CHANGELOG", "CHANGES", "HISTORY", "LICENSE_THIRD_PARTY"}:
+        return "documentation"
+    if name == "MANIFEST.in" and len(parts) <= 2:
+        return "manifest"
+    return None
+
+
+def _valid_packaging_text(kind: str, text: str) -> bool:
+    # A format check does not establish benignity. Content remains scanned.
+    if kind in {"METADATA", "PKG-INFO", "WHEEL"}:
+        try:
+            parsed = HeaderParser().parsestr(text)
+            if parsed.defects:
+                return False
+            if kind == "WHEEL":
+                return bool(re.fullmatch(r"\d+\.\d+", parsed.get("Wheel-Version", "")) and
+                            parsed.get("Root-Is-Purelib", "").lower() in {"true", "false"} and parsed.get_all("Tag"))
+            return bool(re.fullmatch(r"\d+\.\d+", parsed.get("Metadata-Version", "")) and
+                        parsed.get("Name") and parsed.get("Version"))
+        except (ValueError, TypeError):
+            return False
+    if kind == "RECORD":
+        try:
+            rows = list(csv.reader(text.splitlines(), strict=True))
+            return bool(rows) and all(len(row) == 3 and row[0] and
+                       (not row[1] or re.fullmatch(r"[A-Za-z0-9_-]+=[A-Za-z0-9_-]+={0,2}", row[1])) and
+                       (not row[2] or row[2].isdigit()) for row in rows)
+        except csv.Error:
+            return False
+    if kind in {"zip-safe", "not-zip-safe"}:
+        return not text.strip()
+    if kind == "manifest":
+        directives = {"include", "exclude", "recursive-include", "recursive-exclude", "global-include", "global-exclude", "graft", "prune"}
+        return all(not line.strip() or line.lstrip().startswith("#") or line.split()[0] in directives for line in text.splitlines())
+    return kind == "documentation"
+
+
 def _load_unit_files(root: Path, strict: bool = False) -> Tuple[Dict[str, str], List[str]]:
     files: Dict[str, str] = {}
     gaps: List[str] = []
@@ -2515,11 +2571,14 @@ def _load_unit_files(root: Path, strict: bool = False) -> Tuple[Dict[str, str], 
             if _is_link_or_reparse(st) or not stat.S_ISREG(st.st_mode):
                 gap("nonregular", fp)
                 return
+            packaging_kind = None
             if fp.suffix.lower() not in SCAN_EXTS and fp.name not in SCAN_EXACT_NAMES:
                 if strict:
-                    gap("unsupported", fp)
-                    return
-                if not root.is_file():
+                    packaging_kind = _packaging_text_kind(rel)
+                    if packaging_kind is None:
+                        gap("unsupported", fp)
+                        return
+                elif not root.is_file():
                     return
             if st.st_size > MAX_FILE_BYTES:
                 gap("too_large", fp)
@@ -2549,7 +2608,10 @@ def _load_unit_files(root: Path, strict: bool = False) -> Tuple[Dict[str, str], 
                     gap("binary_or_unsupported_encoding", fp)
                     return
                 try:
-                    files[rel] = data.decode("utf-8-sig")
+                    text = data.decode("utf-8-sig")
+                    files[rel] = text
+                    if packaging_kind is not None and not _valid_packaging_text(packaging_kind, text):
+                        gap("invalid_packaging_metadata", fp)
                 except UnicodeDecodeError:
                     gap("unsupported_encoding", fp)
             else:
