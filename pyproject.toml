@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mimi-king"
-version = "1.1.1"
+version = "1.1.2rc1"
 description = "Mimi (咪咪大王 · 专搞一切花里胡哨) — Unified zero-dependency algebraic & AST supply-chain, CI, git-history, and AI-agent Skill security guard."
 readme = "README.md"
 requires-python = ">=3.10"

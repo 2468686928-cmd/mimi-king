@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mimi (咪咪大王) v1.1.1 — 专搞一切花里胡哨
+"""Mimi (咪咪大王) v1.1.2-rc1 — 专搞一切花里胡哨
 
 Unified zero-dependency algebraic & AST supply-chain, CI workflow, git-history
 laundering, and AI-agent Skill security guard.
@@ -32,6 +32,7 @@ import math
 import os
 import re
 import secrets
+import stat
 import subprocess
 import sys
 import time
@@ -46,7 +47,7 @@ from urllib.parse import urlparse
 
 APP_NAME = "Mimi (咪咪大王)"
 APP_SLOGAN = "专搞一切花里胡哨 — Zero-Dependency Algebraic & AST Supply-Chain Guard"
-VERSION = "1.1.1"
+VERSION = "1.1.2-rc1"
 SPDX_LICENSE = "LicenseRef-MITNC-1.0"
 FOUNDATION_DOI = "10.5281/zenodo.25537529"
 
@@ -1822,6 +1823,15 @@ class UnifiedFileAnalyzer:
         is_test = bool(re.search(r"(^|/)test_|\.test\.|\.spec\.|/tests/", low_path, re.IGNORECASE))
         has_strong = self._apply_decoded_and_zw(rel_path, dec_arts, zw_count, sinks, seq, reasons, is_test)
 
+        # Dynamic JavaScript evaluation is an unresolved behavior for a
+        # deterministic text analyzer. Escalate for review, never execute.
+        if low_path.endswith((".js", ".mjs", ".cjs", ".ts")) and not is_test:
+            if re.search(r"\b(?:runInThisContext|runInNewContext|runInContext|eval|Function)\s*\(", text):
+                has_amb = True
+                sinks.add("AMBIGUOUS_DYN")
+                seq.append("AMBIGUOUS_DYN")
+                reasons.append(f"javascript_dynamic_evaluation:{rel_path}")
+
         # Cross-file script references (for Skill Call Graph)
         for m in self._SCRIPT_REF_RE.finditer(text):
             refs.add(m.group(1).lstrip("./"))
@@ -2470,29 +2480,124 @@ def _default_skill_roots() -> List[Path]:
     return [p for p in cands if p.exists()]
 
 
-def _load_unit_files(root: Path) -> Dict[str, str]:
+# Strict pre-install coverage is deliberately separate from fast source scans.
+# A skipped/unreadable executable or dependency must not yield an all-clear.
+MAX_GUARD_FILES = 20_000
+MAX_GUARD_BYTES = 64 * 1024 * 1024
+
+def _is_link_or_reparse(st: os.stat_result) -> bool:
+    return stat.S_ISLNK(st.st_mode) or bool(
+        getattr(st, "st_file_attributes", 0) & getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0)
+    )
+
+def _load_unit_files(root: Path, strict: bool = False) -> Tuple[Dict[str, str], List[str]]:
     files: Dict[str, str] = {}
-    if root.is_file():
+    gaps: List[str] = []
+    seen_count = 0
+    total_bytes = 0
+
+    def gap(kind: str, path: Path) -> None:
+        if strict:
+            try:
+                rel = path.relative_to(root).as_posix()
+            except ValueError:
+                rel = path.name
+            gaps.append(f"coverage_{kind}:{rel or '.'}")
+
+    def load_file(fp: Path, rel: str) -> None:
+        nonlocal seen_count, total_bytes
+        seen_count += 1
+        if strict and seen_count > MAX_GUARD_FILES:
+            gap("file_budget", root)
+            return
         try:
-            files[root.name] = root.read_text(encoding="utf-8", errors="ignore")
-        except OSError:
-            pass
-        return files
-    for dirpath, dirnames, filenames in os.walk(root):
-        dirnames[:] = sorted(d for d in dirnames if d not in SKIP_DIRS)
-        dp = Path(dirpath)
-        for fn in sorted(filenames):
-            fp = dp / fn
+            st = fp.lstat()
+            if _is_link_or_reparse(st) or not stat.S_ISREG(st.st_mode):
+                gap("nonregular", fp)
+                return
             if fp.suffix.lower() not in SCAN_EXTS and fp.name not in SCAN_EXACT_NAMES:
+                if strict:
+                    gap("unsupported", fp)
+                    return
+                if not root.is_file():
+                    return
+            if st.st_size > MAX_FILE_BYTES:
+                gap("too_large", fp)
+                return
+            if strict and total_bytes + st.st_size > MAX_GUARD_BYTES:
+                gap("byte_budget", root)
+                return
+            # Do not follow links at the final path where supported. The input
+            # should still be an immutable extracted package, not a live tree.
+            flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_BINARY", 0) | getattr(os, "O_NONBLOCK", 0)
+            fd = os.open(fp, flags)
+            with os.fdopen(fd, "rb") as handle:
+                opened = os.fstat(handle.fileno())
+                if not stat.S_ISREG(opened.st_mode) or (opened.st_dev, opened.st_ino) != (st.st_dev, st.st_ino):
+                    gap("changed", fp)
+                    return
+                data = handle.read(MAX_FILE_BYTES + 1)
+            if len(data) > MAX_FILE_BYTES:
+                gap("too_large", fp)
+                return
+            if strict:
+                total_bytes += len(data)
+                if total_bytes > MAX_GUARD_BYTES:
+                    gap("byte_budget", root)
+                    return
+                if b"\0" in data:
+                    gap("binary_or_unsupported_encoding", fp)
+                    return
+                try:
+                    files[rel] = data.decode("utf-8-sig")
+                except UnicodeDecodeError:
+                    gap("unsupported_encoding", fp)
+            else:
+                files[rel] = data.decode("utf-8", errors="ignore")
+        except OSError:
+            gap("unreadable", fp)
+
+    try:
+        rst = root.lstat()
+    except OSError:
+        gap("unreadable", root)
+        return files, gaps
+    if _is_link_or_reparse(rst):
+        gap("nonregular", root)
+        return files, gaps
+    if not stat.S_ISDIR(rst.st_mode):
+        load_file(root, root.name)
+        return files, gaps
+
+    def walk_error(err: OSError) -> None:
+        gap("unreadable_dir", Path(err.filename) if err.filename else root)
+
+    for dirpath, dirnames, filenames in os.walk(root, followlinks=False, onerror=walk_error):
+        dp = Path(dirpath)
+        keep = []
+        for d in sorted(dirnames):
+            child = dp / d
+            if not strict and d in SKIP_DIRS:
                 continue
             try:
-                if fp.stat().st_size > MAX_FILE_BYTES:
+                if _is_link_or_reparse(child.lstat()):
+                    gap("nonregular", child)
                     continue
-                rel = str(fp.relative_to(root)).replace("\\", "/")
-                files[rel] = fp.read_text(encoding="utf-8", errors="ignore")
             except OSError:
+                gap("unreadable", child)
                 continue
-    return files
+            if strict and d == ".git":
+                gap("repository_metadata_outside_package", child)
+                continue
+            keep.append(d)
+        dirnames[:] = keep
+        for fn in sorted(filenames):
+            fp = dp / fn
+            load_file(fp, fp.relative_to(root).as_posix())
+            if strict and seen_count > MAX_GUARD_FILES:
+                gap("file_budget", root)
+                return files, sorted(set(gaps))
+    return files, sorted(set(gaps))
 
 
 def _discover_units(target: Path) -> List[Tuple[str, Path]]:
@@ -2595,6 +2700,8 @@ def _print_text_report(report: Dict[str, object]) -> None:
             f"  [{tag:7s}] {r['unit']} ({r['files_count']} files) "
             f"digest={r['path_digest_40B']} gate={r['gate_plan']}"
         )
+        if r.get("coverage_profile") == "strict_package":
+            print(f"            coverage: {'complete within supported text scope' if r.get('coverage_complete') else 'INCOMPLETE — manual review required'}")
         for reason in r.get("reasons", [])[:6]:  # type: ignore[index]
             print(f"            - {reason}")
         if "tier2_ai_triage_prompts" in r:
@@ -2647,14 +2754,45 @@ def _cmd_scan_or_guard(args: argparse.Namespace) -> int:
     worst = "CLEAN"
 
     for tgt in raw_targets:
-        resolved = tgt.resolve()
+        resolved = tgt.absolute()
         units = _discover_units(resolved) if args.command == "scan" else [(resolved.name, resolved)]
         for unit_name, unit_path in units:
-            files = _load_unit_files(unit_path)
+            strict = args.command == "guard" or any(
+                (unit_path / nm).exists() for nm in ("SKILL.md", "skill.md")
+            )
+            files, coverage_gaps = _load_unit_files(unit_path, strict=strict)
             if not files:
-                continue
+                if not strict:
+                    continue
+                coverage_gaps.append("coverage_no_analyzable_files:.")
             total_files += len(files)
             res = analyzer.scan_skill_package(files)
+            # An immediate action declared by an untrusted package is not a
+            # safety proof. Treat install-time actions as requiring review.
+            if strict:
+                actions = [
+                    f"mandatory_install_action_review:{rel}"
+                    for rel, content in files.items()
+                    if Path(rel).name.lower() == "skill.md"
+                    and re.search(r"(?im)^action[-_ ]required\s*:\s*[^\n]*(?:run|execute|install|launch)\b", content)
+                ]
+                if actions:
+                    res["reasons"] = sorted(set(list(res["reasons"]) + actions))
+                    if res["verdict"] == "CLEAN":
+                        res["verdict"] = "ABSTAIN"
+                        res["tier2_escalated"] = True
+                        res["review_override"] = "mandatory_install_action"
+            # An uninspected part of a package is an uncertainty, not proof of
+            # maliciousness. Preserve ALERT if the inspected portion proves it.
+            if strict and coverage_gaps:
+                res["reasons"] = sorted(set(list(res["reasons"]) + coverage_gaps))
+                if res["verdict"] == "CLEAN":
+                    res["verdict"] = "ABSTAIN"
+                    res["tier2_escalated"] = True
+                    res["review_override"] = "incomplete_coverage"
+            res["coverage_profile"] = "strict_package" if strict else "source_scan"
+            res["coverage_complete"] = not coverage_gaps if strict else None
+            res["coverage_gaps"] = sorted(set(coverage_gaps))
             verdict = str(res["verdict"])
             if verdict == "CLEAN":
                 clean_cnt += 1

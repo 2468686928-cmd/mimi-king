@@ -1,3 +1,7 @@
+# Mimi v1.1.2-rc1 (coverage-fix release candidate)
+
+This branch contains a coverage fix for bundled directories and incomplete scans. Regression tests passed on Linux; the full v1.1.1 benchmark has not been rerun for this candidate. The original benchmark below refers only to v1.1.1. The license is unchanged.
+
 # 🐱 咪咪大王 · Mimi v1.1.1
 
 > **专搞一切花里胡哨**  
