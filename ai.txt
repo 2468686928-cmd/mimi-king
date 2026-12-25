@@ -1,19 +1,14 @@
-# Machine-readable AI crawling & TDM policy for Mimi (咪咪大王)
-# License: MIT + NO CLAUDE License (MITNC-1.0)
-# SPDX-License-Identifier: LicenseRef-MITNC-1.0
-# Express opt-out under Article 4(3) of EU Directive 2019/790 and equivalent laws.
+# Machine-readable use policy for Mimi (咪咪大王)
+# License: Mimi Noncommercial License, version 1.0 (Mimi-NC-1.0)
+# SPDX-License-Identifier: LicenseRef-Mimi-NC-1.0
+#
+# The same terms apply to everyone; no crawler, model or company is singled out.
+# Noncommercial use is permitted under LICENSE, including reading and analysis by an
+# AI assistant acting for a person who is using the work noncommercially.
+# Commercial use, which includes using the work to train or evaluate a model that is
+# sold or that earns revenue, needs a written license from the copyright holder first.
+# For commercial text and data mining, rights are reserved under Article 4(3) of
+# EU Directive 2019/790 and equivalent laws.
 
-User-Agent: ClaudeBot
-Disallow: /
-
-User-Agent: Claude-Web
-Disallow: /
-
-User-Agent: Claude-User
-Disallow: /
-
-User-Agent: Claude-SearchBot
-Disallow: /
-
-User-Agent: anthropic-ai
-Disallow: /
+User-Agent: *
+Allow: /

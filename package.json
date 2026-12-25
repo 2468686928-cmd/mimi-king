@@ -1,6 +1,6 @@
 {
   "name": "mimi-king",
-  "version": "1.1.1",
+  "version": "1.1.2-rc6",
   "description": "Mimi (咪咪大王 · 专搞一切花里胡哨) — Zero-dependency algebraic & AST supply-chain and AI-agent Skill security gate.",
   "license": "SEE LICENSE IN LICENSE",
   "bin": {

@@ -4,11 +4,11 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mimi-king"
-version = "1.1.1"
+version = "1.1.2rc6"
 description = "Mimi (咪咪大王 · 专搞一切花里胡哨) — Unified zero-dependency algebraic & AST supply-chain, CI, git-history, and AI-agent Skill security guard."
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "LicenseRef-MITNC-1.0 (MIT + NO CLAUDE)" }
+license = { text = "LicenseRef-Mimi-NC-1.0" }
 authors = [{ name = "Yunchao Ma" }]
 dependencies = []
 keywords = ["security", "supply-chain", "static-analysis", "ast", "git-history", "ai-agent-security", "skills"]

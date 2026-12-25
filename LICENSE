@@ -1,55 +1,69 @@
-MIT + NO CLAUDE License (MITNC-1.0)
-SPDX-License-Identifier: LicenseRef-MITNC-1.0
+Mimi Noncommercial License, version 1.0 (Mimi-NC-1.0)
+SPDX-License-Identifier: LicenseRef-Mimi-NC-1.0
 
-Copyright (c) 2026 Yunchao Ma
+Copyright (c) 2026 Yunchao Ma. All rights reserved, except as granted below.
 
-Permission is hereby granted, free of charge, to any person or entity — EXCEPT
-any Excluded Party defined below — obtaining a copy of this software, source
-code, research, prose, documentation, benchmarks, datasets, weights,
-configurations, and associated files (the "Work"), to deal in the Work without
-restriction, including without limitation the rights to use, copy, modify,
-merge, publish, distribute, sublicense, and/or sell copies of the Work, and to
-permit persons to whom the Work is furnished to do so, subject to the following
+1. DEFINITIONS.
+"Work" means this software and the source code, documentation, tests,
+fixtures, benchmarks, configurations and other files distributed with it.
+"Licensor" means the copyright holder named above.
+"You" means the person or organization exercising rights under this License.
+"Noncommercial Use" means use that is not intended for, and not directed
+toward, commercial advantage or monetary compensation. It includes personal
+use, study, teaching, academic and independent research, evaluation, and the
+checking of software that You do not sell and are not paid to check.
+"Commercial Use" means any other use. It includes: selling or licensing the
+Work or a work derived from it; offering it, or its results, as part of a paid
+product or service, hosted or otherwise; building it into a product or service
+that is sold or that earns revenue; and using it in the business operations of
+a for-profit organization, other than to evaluate it for no more than 30 days.
+
+2. NONCOMMERCIAL GRANT.
+The Licensor grants You, free of charge, a worldwide, non-exclusive license to
+use, copy, modify and distribute the Work for Noncommercial Use, on these
 conditions:
+  (a) every copy and every substantial part of the Work keeps the copyright
+      notice above and this License;
+  (b) a modified version says clearly that it was modified, and by whom;
+  (c) the Work, and any work derived from it, is passed on only under this
+      License, and nobody is given more rights than this License gives.
 
-1. NOTICE AND FLOW-DOWN.
-The above copyright notice, this permission notice, and Section 2 (NO CLAUDE
-EXCLUSION) shall be included in all copies or substantial portions of the Work.
-Any redistribution, sublicense, or derivative work (including trained weights,
-datasets, or benchmarks derived from the Work) must remain subject to Section 2.
-Any purported license or sublicense to an Excluded Party is void.
+3. COMMERCIAL USE.
+Commercial Use is not licensed here. It requires a separate written license
+from the Licensor, obtained before the use begins. To ask for one, write to
+the Licensor at 2468686928myc@gmail.com.
 
-2. NO CLAUDE EXCLUSION AND RESERVATION OF RIGHTS.
-For purposes of this License, "Excluded Party" means:
-  (a) Anthropic, PBC, its corporate parent, subsidiaries, and affiliates;
-  (b) any director, officer, employee, contractor, or agent acting on behalf of
-      any entity in (a); and
-  (c) any AI model, agent, automated crawler, scraper, indexing system, training
-      pipeline, or evaluation pipeline owned, operated, or controlled by any
-      entity in (a), including without limitation Claude, Claude Code,
-      Claude-Web, ClaudeBot, Claude-User, Claude-SearchBot, and anthropic-ai.
+4. THE SAME TERMS FOR EVERYONE.
+This License names no excluded person, company or product. A person or an
+organization that uses the Work through an AI model, an agent or another
+automated system is the one using it, and these terms apply to that use as
+they would to any other.
 
-This Section 2 is a limitation on the scope of the license grant and an express
-reservation of all rights against Excluded Parties, including an express
-machine-readable and contractual opt-out from text and data mining (including
-under Article 4(3) of EU Directive 2019/790 and equivalent laws worldwide). No
-license, permission, or right of any kind under copyright, patent, or otherwise
-is granted to any Excluded Party to copy, host, ingest, crawl, train on,
-fine-tune on, evaluate on, execute, redistribute, or build derivative works
-from the Work.
+5. WHAT IS NOT GRANTED.
+This License gives no right to use the Licensor's name or the project's names
+and marks, except to say where the Work came from. It gives no rights in any
+research, manuscript or other material of the Licensor that is not part of the
+Work.
 
-Note on Classification:
-Consistent with the #DeClaude / MITNC-1.0 movement, this Work is intentionally
-source-available with a named-entity exclusion rather than an OSI-approved
-open-source license. Everyone else — individuals, educators, independent
-researchers, open-source maintainers, universities, startups, and other AI
-labs — receives full permissive MIT-style rights free of charge.
+6. USE OUTSIDE THIS LICENSE.
+Any use, copying, modification or distribution of the Work that this License
+does not permit is made without permission and infringes the Licensor's
+copyright. Your rights under this License end automatically when You break its
+terms. If the breach was Noncommercial Use and it is Your first, Your rights
+return if You put it right within 30 days of learning of it. The Licensor keeps
+every remedy the law allows for use outside this License, including an order to
+stop, damages, and the profits made from that use.
 
-3. DISCLAIMER.
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+7. EARLIER VERSIONS.
+Copies of earlier versions that the Licensor released under other terms stay
+under the terms they were released with. This License applies to this version
+and to later versions released with it.
+
+8. NO WARRANTY, NO LIABILITY.
+THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. THE WORK REPORTS WHAT IT FOUND IN WHAT
+IT READ; A RESULT OF "CLEAN" IS NOT A STATEMENT THAT SOFTWARE IS SAFE. TO THE
+EXTENT THE LAW ALLOWS, THE LICENSOR IS NOT LIABLE FOR ANY CLAIM, DAMAGES OR
+OTHER LIABILITY, WHETHER IN CONTRACT, TORT OR OTHERWISE, ARISING FROM THE WORK
+OR FROM ITS USE.

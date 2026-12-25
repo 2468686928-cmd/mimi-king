@@ -1,20 +1,26 @@
-# 🐱 咪咪大王 · Mimi v1.1.1
+# 🐱 咪咪大王 · Mimi v1.1.2-rc6
+> **Zero-Dependency Algebraic & AST Supply-Chain, CI Workflow, Git-History & AI-Agent Skill Guard.** Read [`SEMANTICS.md`](./SEMANTICS.md) (what the four verdicts mean and declared limits), [`LEDGER.md`](./LEDGER.md) (pre-registered 500-package blind evaluation ledger), and [`RC6_NOTES.md`](./RC6_NOTES.md) (changes since rc5, empirical scope, and open items) before relying on it.
+>
+> - **`guard` 的 CLEAN 和 `scan` 的 CLEAN 不是一回事。** `guard` 的 CLEAN：每个文件都被与其内容相符的分析器读过，没有未解析的行为，包自述的文件清单核对无误，没有规则命中。`scan` 的 CLEAN：在源码扫描会读的那几类文件上没有规则命中，它不是闸门结果；`scan --fail-on-alert` 只拦 ALERT，拒判照常通过。
+>   *`guard` CLEAN and `scan` CLEAN are different statements. `guard`: every file was read by an analyzer matching its content, nothing was left unresolved, the package's own file lists check out, no rule fired. `scan`: no rule fired on the file types the source scan reads; it is not a gate result, and `scan --fail-on-alert` lets ABSTAIN pass.*
+> - **恶意样本一侧只在 PyPI 包上量过，而且量得有限。** 数字、抽样规则和哪些组已经不是盲测，都写在 [`RC6_NOTES.md`](./RC6_NOTES.md) 和 [`LEDGER.md`](./LEDGER.md)。Agent Skill、CI 工作流、Git 历史三个领域没有用真实恶意样本量过，只有测试夹具。下面的基准表是 v1.1.1 的历史结果，不是 rc6 的结论。四个领域的结果互不通用。
+>   *The malware side has been measured on PyPI packages only, and to a limited extent: the numbers, the sampling rules and which groups are no longer blind are in `RC6_NOTES.md` and `LEDGER.md`. Agent skills, CI workflows and git history have fixtures but no measurement on real malicious samples. The benchmark tables below are historical v1.1.1 results, not rc6 claims. Results do not transfer between the four domains.*
+> - **严格闸门的取向：告警少而具体，拿不准的拒判。** 拒判（ABSTAIN）在真实的包上很常见，它不是误报，但有使用成本；数量和每一个被拒判的包见随候选版交付的验证记录。
+>   *The strict gate aims for few and specific alerts, and refuses (ABSTAIN) what it cannot settle. Refusals are frequent on real packages; they are not false alarms, but they have a cost. The counts, with every refused package listed, are in the verification record delivered with this candidate.*
+
 
 > **专搞一切花里胡哨**  
 > Unified zero-dependency algebraic & AST guard for software supply chains, CI workflows, multi-commit git histories, and AI-agent Skill packages.
 
-**License:** `MIT + NO CLAUDE License (MITNC-1.0)` (`#DeClaude` source-available — free for everyone **except** Anthropic/Claude). See [`LICENSE`](./LICENSE) and [`ai.txt`](./ai.txt).  
-**Author:** Yunchao Ma (`Independent researcher`)  
-**Paper Preprint (DOI-locked):** Yunchao Ma (2026), Zenodo DOI: [`10.5281/zenodo.25557910`](https://doi.org/10.5281/zenodo.25557910).  
-**Foundation Reference (DOI-locked):** Yunchao Ma (2026), Zenodo DOI: [`10.5281/zenodo.25537529`](https://doi.org/10.5281/zenodo.25537529).
+**License:** `Mimi Noncommercial License 1.0 (Mimi-NC-1.0)` — 非商业使用免费，对所有人一视同仁；商业使用须事先取得著作权人的书面许可。See [`LICENSE`](./LICENSE) and [`ai.txt`](./ai.txt).  
 
-![Mimi v1.1.1 实测数据对比总览](./assets/mimi_benchmark_zh.png)
+![Mimi v1.1.2-rc6 实测数据对比总览](./assets/mimi_benchmark_zh.png)
 
 ---
 
 ## 为什么叫「咪咪大王」？ / What Mimi Stops
 
-- **多层隐藏编码与隐写**：Unicode Tag 区块、零宽字符簇、UTF-16LE 编码指令、嵌套 Base64 / zlib / Hex 自动递归剥离；
+- **多层隐藏编码与隐写**：Unicode Tag 区块、零宽字符簇、变体选择符隐写（一个 emoji 后面藏整段字节）、UTF-16LE 编码指令、嵌套 Base64 / zlib / Hex 自动递归剥离；
 - **跨文件 AI Skill 越权链**：顺着 `SKILL.md` / `AGENTS.md` → `scripts/*` → `package.json` 生命周期钩子 → `.claude/settings.json` 建立调用图；
 - **多提交历史洗白**：`40 B` $O(1)$ 非交换幺半群滑窗捕捉“先偷再 revert”的提交链；
 - **安装包潜伏后门**：追踪 `setup.py` `cmdclass` / `atexit` / `Thread`、被导入同级模块顶层行为与独立进程启动，同时放行 `gcc` / `cmake` / `git` / `cython` / `rustc` 等正常编译探针；
@@ -24,9 +30,25 @@
 
 ---
 
-## 离线沙箱与实网普查总账 / Verified Benchmarks
+## v1.1.2-rc6 预注册 500 包双盲实测总账 / Pre-Registered 500-Package Blind Evaluation (`2026-12-25`)
 
-![Mimi v1.1.1 Benchmark Comparison](./assets/mimi_benchmark_en.png)
+Before downloading a single test archive, `mimi.py` (`sha256: 089ae1c40a2a8a6f858f6fa3e5ed17f46e0662bd001617b807ddbe00f1981df4`), the 11-definition algebraic core fingerprint (`411d9aa52465fd7e71da1d5bb2f345d8e23fe67edb410891ab8cd0a144800533`), package selection lists, and 16 quantitative expectation intervals were locked in [`evidence/PREREG_E.md`](./evidence/PREREG_E.md). Full raw counts and failure/refusal tables are in [`LEDGER.md`](./LEDGER.md):
+
+| Pre-Registered Blind Set (`guard` mode, 120s budget) | `ALERT` | `ABSTAIN` | `ERROR` | `CLEAN` | Notes |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **Wild PyPI Malware Group E (`300` unseen, `5 + 36j`) — Primary** | **`254` (`84.7%`)** | `36` (`12.0%`) | **`0`** | `10` (`3.3%`) | **`96.7%` (`290/300`) blocked in `guard`**; consistent with blind C (`252/300`) & D (`249/299`) |
+| **Wild PyPI Malware Group E (`300` unseen) — `--second-opinion`** | **`251` (`83.7%`)** | `37` (`12.3%`) | **`0`** | `12` (`4.0%`) | Directed causal graph + 4-beat 3-bit gate (`-1.0%` vs primary) |
+| **Top PyPI Benign Holdout (`200` unseen, `3 + 15i`) — Primary** | **`13` (`6.5%`)** | `79` (`39.5%`) | **`0`** | `108` (`54.0%`) | 9 of 13 alerts on sdist tarballs, 4 of 169 on pure-Python wheels |
+| **Top PyPI Benign Holdout (`200` unseen) — `--second-opinion`** | **`7` (`3.5%`)** | `86` (`43.0%`) | **`0`** | `107` (`53.5%`) | **`0` newly added alerts**; out-of-sample Alert Youden's $J = +0.802$ |
+
+- **All `16/16` pre-registered predictions landed inside their pre-locked intervals** (`0` timeouts, `0` crashes across all 500 packages).
+- **Live Dec-2026 Emoji Variation Selector Smuggling (`U+FE00..FE0F` + `U+E0100..U+E01EF`):** Peels `40,005` invisible bytes (`10,025 B` 4-layer `<system_instructions>` prompt override hidden behind a single `🥰` in a `41,000 B` `README.md`) offline in **`17.76 ms`** (`0` false triggers across all 500 blind PyPI packages).
+
+---
+
+## 历史多工具同台基线 (`v1.1.1`) / Historical Multi-Tool Sandbox Baseline (`v1.1.1`)
+
+![Mimi v1.1.2-rc6 Benchmark Comparison](./assets/mimi_benchmark_en.png)
 
 All controlled benchmarks ran in private, internet-disabled (`enableInternet: False`) Linux containers against unmodified official wheels of **`PyCQA Bandit v1.9.4`**, **`Datadog GuardDog v3.2.0`** (54 YARA rules), **`zizmor v1.33.1`**, and **`Yelp detect-secrets v1.5.0`**.
 
@@ -85,14 +107,17 @@ python mimi.py self-check
 # 2. Scan a repo + 40B O(1) git-revert history (100% offline)
 python mimi.py scan . --git-history --fail-on-alert
 
-# 3. Pre-install gate for an AI-agent Skill (exit 0=CLEAN, 2=ALERT, 3=ABSTAIN)
+# 3. Pre-install gate for an AI-agent Skill (exit 0=CLEAN, 2=ALERT, 3=ABSTAIN, 4=ERROR)
 python mimi.py guard ./some-skill
 node ./bin/mimi.js guard ./some-skill
 
 # 4. Export SARIF v2.1.0 for GitHub Code Scanning
 python mimi.py scan . --format sarif > mimi.sarif
 
-# 5. Optional Stage-2 AI Triage (invoked ONLY on ABSTAIN / ALERT)
+# 5. Optional second opinion (experimental; off by default; never changes a verdict or an exit code; adds analysis time)
+python mimi.py guard ./some-package --second-opinion --format json
+
+# 6. Optional Stage-2 AI Triage (invoked ONLY on ABSTAIN / ALERT)
 python mimi.py scan . --ai-triage prompts        # offline dual-model prompts
 OPENAI_API_KEY=... python mimi.py scan . --ai-triage openai
 GEMINI_API_KEY=... python mimi.py scan . --ai-triage gemini
@@ -100,6 +125,20 @@ GEMINI_API_KEY=... python mimi.py scan . --ai-triage gemini
 
 ---
 
-## 协议声明 / License (`#DeClaude`)
+## 商业授权与协议声明 / Commercial Licensing & `Mimi-NC-1.0`
 
-Licensed under **`MIT + NO CLAUDE License (MITNC-1.0)`**. Free permissive MIT-style rights for everyone **except** Anthropic, PBC, its affiliates, personnel acting on its behalf, and its AI models/crawlers (`Claude`, `Claude Code`, `Claude-Web`, `ClaudeBot`, `Claude-User`, `Claude-SearchBot`, `anthropic-ai`). Passing `--ai-triage claude` or `--ai-triage anthropic` immediately exits with code `2`.
+- **Free for Noncommercial Use & 30-Day Enterprise Evaluation:** Personal use, classroom teaching, academic/independent research, and checking non-commercial open-source software are **free** under `Mimi-NC-1.0`. For-profit companies may evaluate Mimi free of charge for up to **30 days**.
+- **Commercial Licenses (Air-Gapped, Zero Telemetry):**
+  - **Team Commercial License (`$299 / year`, or `¥1,980 / year`, up to 25 engineers):** Unlimited internal private repositories, CI/CD pipelines, and AI-agent pre-install hooks.
+  - **Organization / OEM License (`$995+ / year`, or `¥6,800+ / year`):** Unlimited seats, organization-wide air-gapped runners, and commercial OEM embedding (corporate VAT invoicing supported via **广州格物塾科技有限公司 / Gewushu Technology Co., Ltd.**).
+  - **Team CI Onboarding & Trial Registration:** Evaluating Mimi in GitHub Actions / GitLab CI? Email **`2468686928myc@gmail.com`** from your work domain for `.so` binary baseline lockfile guidance, SARIF PR annotation setup, or trial compliance documentation.
+  - **Licensing & Invoices:** Contact **`2468686928myc@gmail.com`** (X: [`@mimi_guard`](https://x.com/mimi_guard) · ORCID: [`0009-0008-6129-8070`](https://orcid.org/0009-0008-6129-8070)).
+
+本项目采用 **`Mimi Noncommercial License 1.0 (Mimi-NC-1.0)`**，全文见 [`LICENSE`](./LICENSE)。下面是摘要，以 `LICENSE` 原文为准：
+
+- **非商业使用免费。** 个人使用、学习、教学、学术与独立研究、评估，以及检查你不出售、也不收费代查的软件，都可以直接用、改、转发，保留版权声明和本协议即可。
+- **商业使用须先取得书面许可。** 出售或再授权、作为收费产品或服务的一部分提供（含托管服务）、集成进有收入的产品、在营利性组织的业务中使用（30 天以内的评估除外），都属于商业使用，须事先联系著作权人：`2468686928myc@gmail.com`。
+- **对所有人同一套条款。** 协议不点名排除任何个人、公司或产品；通过 AI 模型或代理使用本项目的，按使用者本人适用同样的条款。
+- **超出许可的使用即为未经许可的使用**，构成对著作权的侵害，著作权人保留依法追究的全部权利。
+- 此前以其他条款发布的旧版本，其已发布的副本仍按当时的条款。
+

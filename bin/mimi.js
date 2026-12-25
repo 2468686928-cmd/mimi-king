@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Mimi (咪咪大王) v1.1.1 — Zero-dependency Node.js CLI launcher.
+ * Mimi (咪咪大王) v1.1.2-rc6 — Zero-dependency Node.js CLI launcher.
  * Forwards `scan`, `guard`, `self-check`, and `version` cleanly to ../mimi.py.
  */
 "use strict";

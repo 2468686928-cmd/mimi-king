@@ -22,10 +22,14 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Run regression tests (harmless fixtures, no sample execution)
+        run: python -m unittest discover -s tests -v
+
+      # scan exits 1 on ALERT and 4 on ERROR. ABSTAIN passes here: use `guard` to block refusals as well.
       - name: Run Mimi offline deterministic scan
         run: python mimi.py scan . --git-history --max-commits 50 --fail-on-alert
 
-      # Optional Stage-2 AI Triage (OpenAI or Gemini only; Anthropic/Claude excluded by MITNC-1.0).
+      # Optional Stage-2 AI Triage (the providers implemented are OpenAI and Gemini).
       # Only invoked when Stage-1 emits ABSTAIN (gray-zone) or ALERT.
       # - name: Run Mimi with optional Stage-2 OpenAI triage
       #   if: ${{ env.OPENAI_API_KEY != '' }}

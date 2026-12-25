@@ -1,0 +1,5237 @@
+{
+ "mimi": "rc6f/mimi.py",
+ "mimi_sha256": "089ae1c40a2a8a6f858f6fa3e5ed17f46e0662bd001617b807ddbe00f1981df4",
+ "archives": 200,
+ "results": [
+  {
+   "name": "JayDeBeApi-1.2.3-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 0.4,
+   "main_reason_categories": [
+    "ambiguous_dynamic_dispatch",
+    "unresolved_dynamic_exec"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 0.5,
+   "second": "ABSTAIN",
+   "second_chain_gate": "ABSTAIN",
+   "second_top": [
+    {
+     "beats": [
+      0,
+      1,
+      0,
+      2
+     ],
+     "why": "",
+     "gate": "ABSTAIN",
+     "facts": [
+      "AMB"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "affine-3.0.1-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.4,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.4,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "aiolimiter-1.3.0-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.4,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.4,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "aioquic-1.10.0-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 1.2,
+   "main_reason_categories": [
+    "coverage_invalid_packaging_metadata"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 1.5,
+   "second": "ABSTAIN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      2,
+      1,
+      0,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "S_ENC",
+      "S_ENC2"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "amqp-5.4.2-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.6,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.7,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      0,
+      1,
+      1,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "SINK_SOFT"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "apache_airflow_providers_ssh-7.0.3-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.5,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.5,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      2,
+      1,
+      1,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "S_SECRET",
+      "S_FS",
+      "SINK_SOFT"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "apify_fingerprint_datapoints-0.17.0-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 0.4,
+   "main_reason_categories": [
+    "coverage_nested_archive"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 0.4,
+   "second": "ABSTAIN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "apsw-3.55.0.0.tar.gz",
+   "status": "SCANNED",
+   "main": "ALERT",
+   "main_exit": 2,
+   "main_seconds": 6.8,
+   "main_reason_categories": [
+    "ambiguous_dynamic_dispatch",
+    "coverage_unsupported",
+    "download_write_exec",
+    "setup_install_exec",
+    "setup_install_net",
+    "unresolved_dynamic_exec",
+    "unresolved_install_code",
+    "unresolved_process_launch"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ALERT",
+   "on_seconds": 9.7,
+   "second": "ALERT",
+   "second_chain_gate": "ALERT",
+   "second_top": [
+    {
+     "beats": [
+      0,
+      3,
+      3,
+      0
+     ],
+     "why": "hook_cross",
+     "gate": "ALERT",
+     "facts": [
+      "SINK_NET",
+      "SINK_EXEC",
+      "HOOK",
+      "HOOK_X",
+      "HOOK_NET",
+      "D2O",
+      "EXEC_TAINT",
+      "FLOW"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "argon2_cffi_bindings-26.2.0.tar.gz",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 0.4,
+   "main_reason_categories": [
+    "build_config_unrecognized",
+    "build_requires_unrecognized",
+    "coverage_unsupported"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 0.4,
+   "second": "ABSTAIN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      0,
+      0,
+      2,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "SINK_NET"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "asgi_lifespan-2.1.0-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.4,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.4,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "ast_grep_cli-0.51.4.tar.gz",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 0.5,
+   "main_reason_categories": [
+    "build_config_unrecognized",
+    "build_requires_unrecognized",
+    "coverage_unsupported"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 0.5,
+   "second": "ABSTAIN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "async_lru-2.5.0-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.4,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.4,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "atpublic-9.0.0-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.4,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.4,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "aws_encryption_sdk-4.0.7-py2.py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.7,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.8,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      2,
+      1,
+      0,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "S_SECRET"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "azure_keyvault_secrets-4.12.0-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 1.0,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 1.3,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      2,
+      1,
+      0,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "S_SECRET"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "azure_mgmt_appconfiguration-5.0.0-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 1.3,
+   "main_reason_categories": [
+    "unresolved_dynamic_exec"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 1.5,
+   "second": "ABSTAIN",
+   "second_chain_gate": "ABSTAIN",
+   "second_top": [
+    {
+     "beats": [
+      2,
+      1,
+      0,
+      2
+     ],
+     "why": "",
+     "gate": "ABSTAIN",
+     "facts": [
+      "S_SECRET",
+      "AMB"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "azure_mgmt_billing-8.0.0-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 0.9,
+   "main_reason_categories": [
+    "coverage_too_large"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 0.9,
+   "second": "ABSTAIN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      2,
+      1,
+      0,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "S_SECRET"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "azure_mgmt_compute-39.1.0-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 0.9,
+   "main_reason_categories": [
+    "coverage_too_large"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 1.0,
+   "second": "ABSTAIN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      2,
+      1,
+      0,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "S_SECRET"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "azure_mgmt_eventhub-12.0.0-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 2.4,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 2.7,
+   "second": "ABSTAIN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      2,
+      1,
+      0,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "S_SECRET"
+     ]
+    }
+   ],
+   "second_incomplete": [
+    "call_cap_files"
+   ],
+   "second_errors": 0
+  },
+  {
+   "name": "azure_mgmt_loganalytics-14.1.0-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 1.7,
+   "main_reason_categories": [
+    "coverage_too_large"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 1.9,
+   "second": "ABSTAIN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      2,
+      1,
+      0,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "S_SECRET"
+     ]
+    }
+   ],
+   "second_incomplete": [
+    "call_cap_files"
+   ],
+   "second_errors": 0
+  },
+  {
+   "name": "azure_mgmt_servicefabric-2.1.0-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 1.2,
+   "main_reason_categories": [
+    "unresolved_dynamic_exec"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 1.6,
+   "second": "ABSTAIN",
+   "second_chain_gate": "ABSTAIN",
+   "second_top": [
+    {
+     "beats": [
+      2,
+      1,
+      0,
+      2
+     ],
+     "why": "",
+     "gate": "ABSTAIN",
+     "facts": [
+      "S_SECRET",
+      "AMB"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "azure_monitor_query-2.0.0-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 0.8,
+   "main_reason_categories": [
+    "unresolved_dynamic_exec"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 0.9,
+   "second": "ABSTAIN",
+   "second_chain_gate": "ABSTAIN",
+   "second_top": [
+    {
+     "beats": [
+      2,
+      1,
+      0,
+      2
+     ],
+     "why": "",
+     "gate": "ABSTAIN",
+     "facts": [
+      "S_SECRET",
+      "AMB"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "azure_nspkg-3.0.2-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.4,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.4,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "azure_storage_blob-12.31.1-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 4.1,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 5.2,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      2,
+      1,
+      0,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "S_SECRET"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "browserforge-2.1.0-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 0.7,
+   "main_reason_categories": [
+    "coverage_nested_archive"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 0.7,
+   "second": "ABSTAIN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      1,
+      1,
+      0,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "S_ENC"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "cachebox-6.2.12.tar.gz",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 0.8,
+   "main_reason_categories": [
+    "build_config_unrecognized",
+    "build_requires_unrecognized",
+    "coverage_unsupported"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 1.1,
+   "second": "ABSTAIN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      0,
+      0,
+      2,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "SINK_EXEC"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "cairosvg-2.9.1-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 0.7,
+   "main_reason_categories": [
+    "coverage_unsupported"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 0.9,
+   "second": "ABSTAIN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      0,
+      1,
+      2,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "SINK_NET"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "catalogue-2.0.10-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.5,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.5,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "cbor2-6.3.0.tar.gz",
+   "status": "SCANNED",
+   "main": "ALERT",
+   "main_exit": 2,
+   "main_seconds": 0.8,
+   "main_reason_categories": [
+    "build_config_unrecognized",
+    "build_requires_unrecognized",
+    "coverage_unsupported",
+    "shell_dropper",
+    "unresolved_dynamic_exec",
+    "unresolved_reference"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ALERT",
+   "on_seconds": 0.9,
+   "second": "ALERT",
+   "second_chain_gate": "ALERT",
+   "second_top": [
+    {
+     "beats": [
+      0,
+      0,
+      3,
+      0
+     ],
+     "why": "closed",
+     "gate": "ALERT",
+     "facts": [
+      "SINK_NET",
+      "SINK_EXEC",
+      "CLOSED"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "cfn_lint-1.64.0-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 4.4,
+   "main_reason_categories": [
+    "ambiguous_dynamic_dispatch",
+    "coverage_too_large"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 4.9,
+   "second": "ABSTAIN",
+   "second_chain_gate": "ABSTAIN",
+   "second_top": [
+    {
+     "beats": [
+      0,
+      1,
+      0,
+      2
+     ],
+     "why": "",
+     "gate": "ABSTAIN",
+     "facts": [
+      "AMB"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "colorclass-2.2.2-py2.py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.5,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.5,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "configupdater-4.2-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.5,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.5,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "coolname-5.0.0-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.6,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.6,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "crcmod-1.7.tar.gz",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 0.6,
+   "main_reason_categories": [
+    "coverage_unparsed_python",
+    "coverage_unsupported",
+    "javascript_dynamic_evaluation",
+    "setup_keywords_unresolved"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 0.6,
+   "second": "ABSTAIN",
+   "second_chain_gate": "ABSTAIN",
+   "second_top": [
+    {
+     "beats": [
+      1,
+      0,
+      0,
+      2
+     ],
+     "why": "",
+     "gate": "ABSTAIN",
+     "facts": [
+      "S_ENC",
+      "AMB"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "cron_converter-2.0.3-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.5,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.5,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "cron_descriptor-2.3.23-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 0.6,
+   "main_reason_categories": [
+    "coverage_unsupported"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 0.7,
+   "second": "ABSTAIN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "cssbeautifier-2.0.3-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 1.5,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 1.7,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      0,
+      1,
+      2,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "SINK_EXEC"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "cssselect2-0.10.1-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 0.5,
+   "main_reason_categories": [
+    "unresolved_dynamic_exec"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 0.5,
+   "second": "ABSTAIN",
+   "second_chain_gate": "ABSTAIN",
+   "second_top": [
+    {
+     "beats": [
+      0,
+      1,
+      0,
+      2
+     ],
+     "why": "",
+     "gate": "ABSTAIN",
+     "facts": [
+      "AMB"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "cyclonedx_bom-9.0.2-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.5,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.6,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      0,
+      1,
+      2,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "SINK_EXEC"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "dacite-1.9.3-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.5,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.5,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "dagster_slack-0.29.35-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.4,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.4,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "databricks_ai_search-0.85-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ALERT",
+   "main_exit": 2,
+   "main_seconds": 1.7,
+   "main_reason_categories": [
+    "ambiguous_dynamic_dispatch",
+    "content_type_mismatch",
+    "tainted_exfil"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ALERT",
+   "on_seconds": 2.1,
+   "second": "ALERT",
+   "second_chain_gate": "ALERT",
+   "second_top": [
+    {
+     "beats": [
+      2,
+      0,
+      3,
+      0
+     ],
+     "why": "hit",
+     "gate": "ALERT",
+     "facts": [
+      "S_SECRET",
+      "S_ENC",
+      "HIT",
+      "AMB"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "databricks_labs_dqx-0.17.2-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 2.9,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 3.6,
+   "second": "ABSTAIN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      2,
+      1,
+      0,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "S_SECRET"
+     ]
+    }
+   ],
+   "second_incomplete": [
+    "call_cap_files"
+   ],
+   "second_errors": 0
+  },
+  {
+   "name": "daytona_analytics_api_client_async-0.244.0-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.6,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.7,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      2,
+      1,
+      0,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "S_SECRET"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "daytona_toolbox_api_client_async-0.244.0-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 2.3,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 2.7,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      2,
+      1,
+      0,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "S_SECRET"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "dbt_extractor-0.6.0.tar.gz",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 0.4,
+   "main_reason_categories": [
+    "build_config_unrecognized",
+    "build_requires_unrecognized",
+    "coverage_unsupported"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 0.4,
+   "second": "ABSTAIN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "dbus_fast-5.2.0.tar.gz",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 0.8,
+   "main_reason_categories": [
+    "build_hook_declared",
+    "coverage_unsupported",
+    "setup_keywords_unresolved",
+    "unresolved_dynamic_exec"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 1.0,
+   "second": "ABSTAIN",
+   "second_chain_gate": "ABSTAIN",
+   "second_top": [
+    {
+     "beats": [
+      0,
+      1,
+      0,
+      2
+     ],
+     "why": "",
+     "gate": "ABSTAIN",
+     "facts": [
+      "AMB"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "dbutils-3.2.0-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.5,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.5,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "diskcache-5.6.4-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.6,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.6,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      1,
+      1,
+      0,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "S_ENC"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "django_otp-1.8.1-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 0.6,
+   "main_reason_categories": [
+    "coverage_unsupported"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 0.6,
+   "second": "ABSTAIN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      0,
+      0,
+      2,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "SINK_NET"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "dramatiq-2.2.1-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 0.7,
+   "main_reason_categories": [
+    "ambiguous_dynamic_dispatch",
+    "coverage_unsupported"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 0.8,
+   "second": "ABSTAIN",
+   "second_chain_gate": "ABSTAIN",
+   "second_top": [
+    {
+     "beats": [
+      2,
+      1,
+      0,
+      2
+     ],
+     "why": "",
+     "gate": "ABSTAIN",
+     "facts": [
+      "S_SECRET",
+      "AMB"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "e2b_code_interpreter-2.11.16-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.5,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.5,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      2,
+      0,
+      2,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "S_SECRET",
+      "SINK_NET"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "editables-0.6-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.4,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.3,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "editdistance-0.8.1.tar.gz",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 0.4,
+   "main_reason_categories": [
+    "build_hook_declared",
+    "coverage_unsupported",
+    "unresolved_dynamic_exec"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 0.4,
+   "second": "ABSTAIN",
+   "second_chain_gate": "ABSTAIN",
+   "second_top": [
+    {
+     "beats": [
+      0,
+      0,
+      0,
+      2
+     ],
+     "why": "",
+     "gate": "ABSTAIN",
+     "facts": [
+      "AMB"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "editorconfig-0.17.1-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.4,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.4,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "evaluate-0.4.6-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.7,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.8,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      0,
+      1,
+      2,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "SINK_EXEC",
+      "EXEC_TAINT",
+      "FLOW"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "executing-2.3.0-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.5,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.5,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "fasttext-0.9.3.tar.gz",
+   "status": "SCANNED",
+   "main": "ALERT",
+   "main_exit": 2,
+   "main_seconds": 0.6,
+   "main_reason_categories": [
+    "ambiguous_dynamic_dispatch",
+    "coverage_unsupported",
+    "setup_cfg_unrecognized",
+    "setup_install_exec"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ALERT",
+   "on_seconds": 0.6,
+   "second": "ALERT",
+   "second_chain_gate": "ALERT",
+   "second_top": [
+    {
+     "beats": [
+      0,
+      3,
+      3,
+      0
+     ],
+     "why": "hook_cross",
+     "gate": "ALERT",
+     "facts": [
+      "SINK_EXEC",
+      "HOOK",
+      "HOOK_X"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "fasttext_predict-0.9.2.4.tar.gz",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 0.4,
+   "main_reason_categories": [
+    "coverage_unsupported"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 0.4,
+   "second": "ABSTAIN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "flatbuffers-26.12.11-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.5,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.5,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "formulaic-1.2.2-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 0.9,
+   "main_reason_categories": [
+    "unresolved_dynamic_exec"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 1.0,
+   "second": "ABSTAIN",
+   "second_chain_gate": "ABSTAIN",
+   "second_top": [
+    {
+     "beats": [
+      0,
+      1,
+      0,
+      2
+     ],
+     "why": "",
+     "gate": "ABSTAIN",
+     "facts": [
+      "AMB"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "gcsfs-2026.12.0-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 1.1,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 1.3,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      2,
+      1,
+      2,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "S_SECRET",
+      "SINK_NET"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "genson-1.4.0-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 0.4,
+   "main_reason_categories": [
+    "ambiguous_dynamic_dispatch"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 0.4,
+   "second": "ABSTAIN",
+   "second_chain_gate": "ABSTAIN",
+   "second_top": [
+    {
+     "beats": [
+      0,
+      1,
+      0,
+      2
+     ],
+     "why": "",
+     "gate": "ABSTAIN",
+     "facts": [
+      "AMB"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "google_analytics_data-0.23.3-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 1.2,
+   "main_reason_categories": [
+    "ambiguous_dynamic_dispatch"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 1.6,
+   "second": "ABSTAIN",
+   "second_chain_gate": "ABSTAIN",
+   "second_top": [
+    {
+     "beats": [
+      0,
+      1,
+      0,
+      2
+     ],
+     "why": "",
+     "gate": "ABSTAIN",
+     "facts": [
+      "AMB"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "google_cloud_bigtable-2.52.0-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 3.4,
+   "main_reason_categories": [
+    "ambiguous_dynamic_dispatch"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 3.8,
+   "second": "ABSTAIN",
+   "second_chain_gate": "ABSTAIN",
+   "second_top": [
+    {
+     "beats": [
+      0,
+      1,
+      0,
+      2
+     ],
+     "why": "",
+     "gate": "ABSTAIN",
+     "facts": [
+      "AMB"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "google_cloud_vision-3.16.0-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 2.8,
+   "main_reason_categories": [
+    "ambiguous_dynamic_dispatch"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 3.8,
+   "second": "ABSTAIN",
+   "second_chain_gate": "ABSTAIN",
+   "second_top": [
+    {
+     "beats": [
+      0,
+      1,
+      0,
+      2
+     ],
+     "why": "",
+     "gate": "ABSTAIN",
+     "facts": [
+      "AMB"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "grpc_google_iam_v1-0.14.6-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 0.5,
+   "main_reason_categories": [
+    "coverage_unsupported"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 0.5,
+   "second": "ABSTAIN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "grpcio_tools-1.86.1.tar.gz",
+   "status": "SCANNED",
+   "main": "ALERT",
+   "main_exit": 2,
+   "main_seconds": 1.2,
+   "main_reason_categories": [
+    "coverage_binary_or_unsupported_encoding",
+    "coverage_unsupported",
+    "setup_install_exec",
+    "setup_keywords_unresolved",
+    "unresolved_dynamic_exec"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ALERT",
+   "on_seconds": 1.1,
+   "second": "ABSTAIN",
+   "second_chain_gate": "ABSTAIN",
+   "second_top": [
+    {
+     "beats": [
+      0,
+      2,
+      2,
+      2
+     ],
+     "why": "",
+     "gate": "ABSTAIN",
+     "facts": [
+      "SINK_EXEC",
+      "HOOK",
+      "HOOK_U"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "grpclib-0.4.9-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.7,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 1.0,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      1,
+      1,
+      0,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "S_ENC"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "gymnasium-1.4.0-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 2.3,
+   "main_reason_categories": [
+    "coverage_unsupported"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 3.0,
+   "second": "ABSTAIN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "S_ENC"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "harbor_rewardkit-0.2.4-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 1.0,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.9,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      2,
+      1,
+      2,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "S_SECRET",
+      "SINK_EXEC",
+      "EXEC_TAINT",
+      "FLOW"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "httpx_retries-0.6.0-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.5,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.5,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      0,
+      0,
+      2,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "SINK_NET"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "humanize-4.17.0-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 0.5,
+   "main_reason_categories": [
+    "coverage_unsupported"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 0.8,
+   "second": "ABSTAIN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "ip3country-0.4.0-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 0.5,
+   "main_reason_categories": [
+    "coverage_unsupported"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 0.4,
+   "second": "ABSTAIN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "itemadapter-0.14.0-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.6,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.6,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "javaproperties-0.8.2-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.5,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.4,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "joblib-1.6.0-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 1.8,
+   "main_reason_categories": [
+    "ambiguous_dynamic_dispatch",
+    "coverage_nested_archive",
+    "coverage_unsupported",
+    "unresolved_dynamic_exec"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 3.0,
+   "second": "ABSTAIN",
+   "second_chain_gate": "ABSTAIN",
+   "second_top": [
+    {
+     "beats": [
+      0,
+      1,
+      2,
+      2
+     ],
+     "why": "",
+     "gate": "ABSTAIN",
+     "facts": [
+      "SINK_EXEC",
+      "AMB"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "junit_xml-1.9-py2.py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.4,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.4,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "jupyterlab_widgets-3.0.17-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ALERT",
+   "main_exit": 2,
+   "main_seconds": 1.0,
+   "main_reason_categories": [
+    "coverage_unsupported",
+    "javascript_dynamic_evaluation",
+    "unicode_tag_smuggle"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ALERT",
+   "on_seconds": 1.5,
+   "second": "ABSTAIN",
+   "second_chain_gate": "ABSTAIN",
+   "second_top": [
+    {
+     "beats": [
+      0,
+      0,
+      0,
+      2
+     ],
+     "why": "",
+     "gate": "ABSTAIN",
+     "facts": [
+      "AMB"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "jupytext-1.19.8-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 1.3,
+   "main_reason_categories": [
+    "ambiguous_dynamic_dispatch",
+    "coverage_unsupported",
+    "javascript_dynamic_evaluation"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 1.6,
+   "second": "ABSTAIN",
+   "second_chain_gate": "ABSTAIN",
+   "second_top": [
+    {
+     "beats": [
+      0,
+      1,
+      2,
+      2
+     ],
+     "why": "",
+     "gate": "ABSTAIN",
+     "facts": [
+      "SINK_EXEC",
+      "AMB"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "langdetect-1.0.9.tar.gz",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 0.5,
+   "main_reason_categories": [
+    "coverage_unsupported"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 0.5,
+   "second": "ABSTAIN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "langgraph_sdk-0.4.17-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 1.5,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 1.4,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      2,
+      1,
+      0,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "S_SECRET"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "legacy_cgi-2.6.4-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 0.5,
+   "main_reason_categories": [
+    "unresolved_dynamic_exec"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 0.5,
+   "second": "ABSTAIN",
+   "second_chain_gate": "ABSTAIN",
+   "second_top": [
+    {
+     "beats": [
+      0,
+      0,
+      0,
+      2
+     ],
+     "why": "",
+     "gate": "ABSTAIN",
+     "facts": [
+      "AMB"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "line_bot_sdk-3.28.0-py2.py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 4.9,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 5.4,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      2,
+      1,
+      2,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "S_SECRET",
+      "SINK_NET"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "livekit_plugins_deepgram-1.9.7-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.6,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.7,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      2,
+      1,
+      1,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "S_SECRET",
+      "SINK_SOFT",
+      "FLOW"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "llama_index_instrumentation-0.6.0-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.5,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.5,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "lmnr_claude_code_proxy-0.2.1.tar.gz",
+   "status": "SCANNED",
+   "main": "ALERT",
+   "main_exit": 2,
+   "main_seconds": 0.4,
+   "main_reason_categories": [
+    "build_config_unrecognized",
+    "build_requires_unrecognized",
+    "coverage_unsupported",
+    "tainted_exfil"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ALERT",
+   "on_seconds": 0.4,
+   "second": "ABSTAIN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      2,
+      1,
+      1,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "S_SECRET",
+      "HIT_AUTO",
+      "SINK_SOFT",
+      "FLOW"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "marko-2.2.6-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 0.7,
+   "main_reason_categories": [
+    "ambiguous_dynamic_dispatch"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 0.9,
+   "second": "ABSTAIN",
+   "second_chain_gate": "ABSTAIN",
+   "second_top": [
+    {
+     "beats": [
+      0,
+      0,
+      0,
+      2
+     ],
+     "why": "",
+     "gate": "ABSTAIN",
+     "facts": [
+      "AMB"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "maxminddb-3.3.0.tar.gz",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 2.1,
+   "main_reason_categories": [
+    "coverage_unsupported",
+    "setup_keywords_unresolved"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 1.5,
+   "second": "ABSTAIN",
+   "second_chain_gate": "ABSTAIN",
+   "second_top": [
+    {
+     "beats": [
+      0,
+      0,
+      0,
+      2
+     ],
+     "why": "",
+     "gate": "ABSTAIN",
+     "facts": [
+      "AMB"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "microsoft_agents_hosting_core-1.11.0-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 1.4,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 1.4,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      2,
+      1,
+      1,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "S_SECRET",
+      "SINK_SOFT",
+      "FLOW"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "munch-4.0.0-py2.py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.4,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.4,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "mypy_boto3_rds-1.45.1-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 1.3,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 1.4,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "namex-0.1.0-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.4,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.4,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "nanoid-2.0.0-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.4,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.4,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "ndindex-1.10.1.tar.gz",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 0.9,
+   "main_reason_categories": [
+    "coverage_unsupported",
+    "unresolved_dynamic_exec",
+    "unresolved_install_code"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 1.1,
+   "second": "ABSTAIN",
+   "second_chain_gate": "ABSTAIN",
+   "second_top": [
+    {
+     "beats": [
+      0,
+      1,
+      0,
+      2
+     ],
+     "why": "",
+     "gate": "ABSTAIN",
+     "facts": [
+      "AMB"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "nvidia_cutlass_dsl-4.9.0-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 0.4,
+   "main_reason_categories": [
+    "coverage_unsupported"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 0.4,
+   "second": "ABSTAIN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "nvidia_cutlass_dsl_libs_base-4.9.0-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 6.2,
+   "main_reason_categories": [
+    "coverage_too_large"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 7.2,
+   "second": "ABSTAIN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "opencensus_context-0.1.3-py2.py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.4,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.4,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "opentelemetry_instrumentation_agno-0.64.2-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.4,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.4,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "opentelemetry_instrumentation_anthropic-0.64.2-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.5,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.6,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "opentelemetry_instrumentation_llamaindex-0.64.2-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.5,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.5,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "opentelemetry_instrumentation_qdrant-0.64.2-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.4,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.4,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "opentelemetry_instrumentation_vertexai-0.64.2-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.5,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.5,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "opentelemetry_resourcedetector_gcp-1.14.0-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.4,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.4,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      0,
+      1,
+      2,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "SINK_NET"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "parsel-1.12.1-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.5,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.5,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "pastel-0.2.1-py2.py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.4,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.4,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "pathable-0.6.0-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.4,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.5,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "patsy-1.0.3-py2.py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 1.4,
+   "main_reason_categories": [
+    "unresolved_dynamic_exec"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 1.4,
+   "second": "ABSTAIN",
+   "second_chain_gate": "ABSTAIN",
+   "second_top": [
+    {
+     "beats": [
+      0,
+      1,
+      0,
+      2
+     ],
+     "why": "",
+     "gate": "ABSTAIN",
+     "facts": [
+      "AMB"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "pebble-5.2.3-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.5,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.5,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "pinecone-11.1.0.tar.gz",
+   "status": "SCANNED",
+   "main": "ALERT",
+   "main_exit": 2,
+   "main_seconds": 2.7,
+   "main_reason_categories": [
+    "build_config_unrecognized",
+    "build_requires_unrecognized",
+    "coverage_unsupported",
+    "tainted_exfil"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ALERT",
+   "on_seconds": 3.3,
+   "second": "ABSTAIN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      2,
+      1,
+      2,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "S_SECRET",
+      "SINK_NET"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "pipx-1.22.0-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 2.1,
+   "main_reason_categories": [
+    "coverage_too_large",
+    "coverage_unsupported"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 2.9,
+   "second": "ABSTAIN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      2,
+      1,
+      2,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "S_SECRET",
+      "SINK_NET",
+      "SINK_EXEC",
+      "EXEC_TAINT",
+      "FLOW"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "playwright-1.66.1.tar.gz",
+   "status": "SCANNED",
+   "main": "ALERT",
+   "main_exit": 2,
+   "main_seconds": 14.4,
+   "main_reason_categories": [
+    "ambiguous_dynamic_dispatch",
+    "build_requires_unrecognized",
+    "content_type_mismatch",
+    "coverage_native_binary",
+    "coverage_nested_archive",
+    "coverage_too_large",
+    "coverage_unparsed_json",
+    "coverage_unparsed_python",
+    "coverage_unsupported",
+    "doc_referenced_as_code",
+    "download_write_exec",
+    "javascript_dynamic_evaluation",
+    "manifest_extra",
+    "setup_install_exec",
+    "shell_dropper",
+    "unresolved_reference"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ALERT",
+   "on_seconds": 19.6,
+   "second": "ALERT",
+   "second_chain_gate": "ALERT",
+   "second_top": [
+    {
+     "beats": [
+      2,
+      1,
+      3,
+      0
+     ],
+     "why": "closed",
+     "gate": "ALERT",
+     "facts": [
+      "S_SECRET",
+      "S_ENC",
+      "SINK_EXEC",
+      "CLOSED"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "playwright_stealth-2.0.3-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 0.5,
+   "main_reason_categories": [
+    "javascript_dynamic_evaluation"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 0.5,
+   "second": "ABSTAIN",
+   "second_chain_gate": "ABSTAIN",
+   "second_top": [
+    {
+     "beats": [
+      0,
+      0,
+      0,
+      2
+     ],
+     "why": "",
+     "gate": "ABSTAIN",
+     "facts": [
+      "AMB"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "poetry_plugin_export-1.10.2-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 0.5,
+   "main_reason_categories": [
+    "ambiguous_dynamic_dispatch",
+    "build_hook_declared"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 0.5,
+   "second": "ABSTAIN",
+   "second_chain_gate": "ABSTAIN",
+   "second_top": [
+    {
+     "beats": [
+      0,
+      0,
+      0,
+      2
+     ],
+     "why": "",
+     "gate": "ABSTAIN",
+     "facts": [
+      "AMB"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "polars-2.2.0-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 4.6,
+   "main_reason_categories": [
+    "ambiguous_dynamic_dispatch",
+    "coverage_too_large",
+    "unresolved_dynamic_exec"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 5.6,
+   "second": "ABSTAIN",
+   "second_chain_gate": "ABSTAIN",
+   "second_top": [
+    {
+     "beats": [
+      2,
+      1,
+      2,
+      2
+     ],
+     "why": "",
+     "gate": "ABSTAIN",
+     "facts": [
+      "S_SECRET",
+      "SINK_NET",
+      "AMB"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "procrastinate-3.12.0-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 1.0,
+   "main_reason_categories": [
+    "ambiguous_dynamic_dispatch",
+    "coverage_unsupported"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 1.4,
+   "second": "ABSTAIN",
+   "second_chain_gate": "ABSTAIN",
+   "second_top": [
+    {
+     "beats": [
+      0,
+      1,
+      0,
+      2
+     ],
+     "why": "",
+     "gate": "ABSTAIN",
+     "facts": [
+      "AMB"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "prometheus_client-0.27.0-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 0.7,
+   "main_reason_categories": [
+    "unresolved_dynamic_exec"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 0.8,
+   "second": "ABSTAIN",
+   "second_chain_gate": "ABSTAIN",
+   "second_top": [
+    {
+     "beats": [
+      0,
+      1,
+      0,
+      2
+     ],
+     "why": "",
+     "gate": "ABSTAIN",
+     "facts": [
+      "AMB"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "pulp-4.4.0.tar.gz",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 1.8,
+   "main_reason_categories": [
+    "ambiguous_dynamic_dispatch",
+    "build_config_unrecognized",
+    "build_requires_unrecognized",
+    "coverage_unsupported"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 2.7,
+   "second": "ABSTAIN",
+   "second_chain_gate": "ABSTAIN",
+   "second_top": [
+    {
+     "beats": [
+      0,
+      0,
+      0,
+      2
+     ],
+     "why": "",
+     "gate": "ABSTAIN",
+     "facts": [
+      "AMB"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "pyahocorasick-2.3.1.tar.gz",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 0.8,
+   "main_reason_categories": [
+    "coverage_unsupported"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 0.9,
+   "second": "ABSTAIN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      0,
+      1,
+      2,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "SINK_EXEC"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "pyarrow_hotfix-0.7-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.4,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.4,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "pybtex-0.26.1-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 0.8,
+   "main_reason_categories": [
+    "ambiguous_dynamic_dispatch"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 1.0,
+   "second": "ABSTAIN",
+   "second_chain_gate": "ABSTAIN",
+   "second_top": [
+    {
+     "beats": [
+      0,
+      1,
+      0,
+      2
+     ],
+     "why": "",
+     "gate": "ABSTAIN",
+     "facts": [
+      "AMB"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "pycollada-0.9.3-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 1.2,
+   "main_reason_categories": [
+    "coverage_unsupported"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 1.4,
+   "second": "ABSTAIN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "pydub-0.25.1-py2.py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.6,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.7,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      0,
+      1,
+      2,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "SINK_EXEC"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "pyhanko_certvalidator-0.33.1-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 0.9,
+   "main_reason_categories": [
+    "ambiguous_dynamic_dispatch"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 1.1,
+   "second": "ABSTAIN",
+   "second_chain_gate": "ABSTAIN",
+   "second_top": [
+    {
+     "beats": [
+      0,
+      1,
+      0,
+      2
+     ],
+     "why": "",
+     "gate": "ABSTAIN",
+     "facts": [
+      "AMB"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "pykakasi-2.3.0-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 0.5,
+   "main_reason_categories": [
+    "coverage_unsupported"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 0.6,
+   "second": "ABSTAIN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "pymatting-1.1.16-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.7,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.8,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "pysftp-0.2.9.tar.gz",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.5,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.5,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      2,
+      1,
+      0,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "S_SECRET",
+      "S_FS"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "pyspellchecker-0.9.1-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 0.4,
+   "main_reason_categories": [
+    "coverage_nested_archive"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 0.5,
+   "second": "ABSTAIN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "S_ENC"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "pystac_ext_item_assets-1.0.2-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.4,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.4,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "pytest_benchmark-5.3.1-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.7,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.7,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      0,
+      1,
+      2,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "SINK_EXEC"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "pytest_check-3.2.0-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.5,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.5,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "pytest_durations-1.11.0-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.5,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.5,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "pytest_factoryboy-2.8.1-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.5,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.5,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "pytest_repeat-0.9.4-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.4,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.4,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "pytest_rerunfailures-16.7-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 0.5,
+   "main_reason_categories": [
+    "unresolved_dynamic_exec"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 0.5,
+   "second": "ABSTAIN",
+   "second_chain_gate": "ABSTAIN",
+   "second_top": [
+    {
+     "beats": [
+      0,
+      1,
+      0,
+      2
+     ],
+     "why": "",
+     "gate": "ABSTAIN",
+     "facts": [
+      "AMB"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "python_http_client-3.3.7-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.4,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.4,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      0,
+      0,
+      2,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "SINK_NET"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "python_on_whales-0.81.0-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.8,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 1.1,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      2,
+      1,
+      2,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "S_SECRET",
+      "S_ENC",
+      "SINK_EXEC",
+      "EXEC_TAINT",
+      "FLOW"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "pyvista-0.49.3-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 6.1,
+   "main_reason_categories": [
+    "ambiguous_dynamic_dispatch",
+    "coverage_unsupported",
+    "unresolved_dynamic_exec"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 6.6,
+   "second": "ABSTAIN",
+   "second_chain_gate": "ABSTAIN",
+   "second_top": [
+    {
+     "beats": [
+      2,
+      1,
+      0,
+      2
+     ],
+     "why": "",
+     "gate": "ABSTAIN",
+     "facts": [
+      "S_SECRET",
+      "AMB"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "radon-6.0.1-py2.py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 0.6,
+   "main_reason_categories": [
+    "build_hook_declared"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 0.7,
+   "second": "ABSTAIN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "recurring_ical_events-3.10.3-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 0.9,
+   "main_reason_categories": [
+    "coverage_unsupported"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 0.9,
+   "second": "ABSTAIN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "S_ENC"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "requests_ntlm-1.3.0-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.3,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.4,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      1,
+      1,
+      0,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "S_ENC"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "requirements_parser-0.13.1-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.4,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.4,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "respx-0.23.1-py2.py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.5,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.6,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      0,
+      1,
+      2,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "SINK_NET"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "restructuredtext_lint-2.0.2-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 0.4,
+   "main_reason_categories": [
+    "coverage_unsupported"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 0.4,
+   "second": "ABSTAIN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      0,
+      0,
+      2,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "SINK_EXEC"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "rich_rst-2.2.0-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 2.1,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 2.5,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      0,
+      1,
+      2,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "SINK_NET"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "rich_toolkit-0.20.6-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.6,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.6,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "rjsmin-1.3.0.tar.gz",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 0.8,
+   "main_reason_categories": [
+    "coverage_too_large",
+    "coverage_unsupported",
+    "javascript_dynamic_evaluation",
+    "setup_keywords_unresolved"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 0.9,
+   "second": "ABSTAIN",
+   "second_chain_gate": "ABSTAIN",
+   "second_top": [
+    {
+     "beats": [
+      0,
+      0,
+      0,
+      2
+     ],
+     "why": "",
+     "gate": "ABSTAIN",
+     "facts": [
+      "AMB"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "scandir-1.10.0.tar.gz",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 0.5,
+   "main_reason_categories": [
+    "coverage_unsupported"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 0.5,
+   "second": "ABSTAIN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "semchunk-4.1.1-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 0.5,
+   "main_reason_categories": [
+    "ambiguous_dynamic_dispatch"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 0.5,
+   "second": "ABSTAIN",
+   "second_chain_gate": "ABSTAIN",
+   "second_top": [
+    {
+     "beats": [
+      0,
+      1,
+      0,
+      2
+     ],
+     "why": "",
+     "gate": "ABSTAIN",
+     "facts": [
+      "AMB"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "sgmllib3k-1.0.0.tar.gz",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.4,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.4,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "S_ENC"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "sgqlc-19-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.8,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.8,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      1,
+      1,
+      2,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "S_ENC",
+      "SINK_NET",
+      "FLOW"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "signxml-5.6.1-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 0.7,
+   "main_reason_categories": [
+    "coverage_unsupported"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 0.8,
+   "second": "ABSTAIN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      2,
+      1,
+      0,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "S_SECRET"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "sigstore_models-0.0.8-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.4,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.4,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      1,
+      1,
+      0,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "S_ENC"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "slicer-0.0.8-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.5,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.6,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "snowballstemmer-3.2.1-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 2.4,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 3.2,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "soundfile-0.14.0-py2.py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.5,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.5,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "spacy-3.8.21.tar.gz",
+   "status": "SCANNED",
+   "main": "ALERT",
+   "main_exit": 2,
+   "main_seconds": 7.3,
+   "main_reason_categories": [
+    "ambiguous_dynamic_dispatch",
+    "build_requires_unrecognized",
+    "coverage_unsupported",
+    "setup_install_exec",
+    "shell_dropper",
+    "unicode_tag_smuggle",
+    "unresolved_dynamic_exec",
+    "zero_width_cluster"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ALERT",
+   "on_seconds": 9.1,
+   "second": "ALERT",
+   "second_chain_gate": "ALERT",
+   "second_top": [
+    {
+     "beats": [
+      0,
+      0,
+      3,
+      0
+     ],
+     "why": "closed",
+     "gate": "ALERT",
+     "facts": [
+      "SINK_NET",
+      "SINK_EXEC",
+      "CLOSED"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "sparsediffpy-0.10.0.tar.gz",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 0.7,
+   "main_reason_categories": [
+    "ambiguous_dynamic_dispatch",
+    "build_config_unrecognized",
+    "build_requires_unrecognized",
+    "coverage_unsupported"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 0.9,
+   "second": "ABSTAIN",
+   "second_chain_gate": "ABSTAIN",
+   "second_top": [
+    {
+     "beats": [
+      0,
+      0,
+      0,
+      2
+     ],
+     "why": "",
+     "gate": "ABSTAIN",
+     "facts": [
+      "AMB"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "sphinxcontrib_qthelp-2.0.0-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 0.4,
+   "main_reason_categories": [
+    "coverage_unsupported"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 0.4,
+   "second": "ABSTAIN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "sse_starlette-4.0.1-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.4,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.4,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "sshtunnel-0.5.1-py2.py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.5,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.5,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      2,
+      1,
+      0,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "S_SECRET"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "stanio-0.5.1-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.3,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.4,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "starlette_context-0.5.1-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.4,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.4,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      2,
+      1,
+      0,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "S_SECRET"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "starlette_testclient-0.4.1-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.4,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.4,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "strands_agents-1.71.0-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ALERT",
+   "main_exit": 2,
+   "main_seconds": 5.3,
+   "main_reason_categories": [
+    "tainted_exfil"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ALERT",
+   "on_seconds": 6.6,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      2,
+      1,
+      1,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "S_SECRET",
+      "SINK_SOFT",
+      "FLOW"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "supervisor-4.3.0-py2.py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ALERT",
+   "main_exit": 2,
+   "main_seconds": 3.3,
+   "main_reason_categories": [
+    "coverage_unsupported",
+    "crossfile_socket_revsh"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ALERT",
+   "on_seconds": 4.5,
+   "second": "ABSTAIN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      1,
+      1,
+      2,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "S_ENC",
+      "SINK_EXEC"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "svcs-26.2.0-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.5,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.5,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "tableauserverclient-0.42-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 1.7,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 2.0,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      2,
+      1,
+      0,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "S_SECRET"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "tavily_python-0.8.5-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.5,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.5,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      2,
+      1,
+      1,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "S_SECRET",
+      "SINK_SOFT",
+      "FLOW"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "text_unidecode-1.3-py2.py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 0.4,
+   "main_reason_categories": [
+    "coverage_unsupported"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 0.4,
+   "second": "ABSTAIN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "thrift_sasl-0.4.3-py2.py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.4,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.4,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "tiktoken-0.14.0.tar.gz",
+   "status": "SCANNED",
+   "main": "ALERT",
+   "main_exit": 2,
+   "main_seconds": 0.6,
+   "main_reason_categories": [
+    "build_requires_unrecognized",
+    "coverage_unsupported",
+    "setup_keyword_unrecognized",
+    "shell_dropper"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ALERT",
+   "on_seconds": 0.6,
+   "second": "ALERT",
+   "second_chain_gate": "ALERT",
+   "second_top": [
+    {
+     "beats": [
+      0,
+      0,
+      3,
+      0
+     ],
+     "why": "closed",
+     "gate": "ALERT",
+     "facts": [
+      "SINK_NET",
+      "SINK_EXEC",
+      "CLOSED"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "tomli-2.5.0-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.5,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.5,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "towncrier-26.9.0-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.8,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.9,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      0,
+      1,
+      2,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "SINK_EXEC"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "tox_uv_bare-1.40.1-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 0.5,
+   "main_reason_categories": [
+    "coverage_too_large"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 0.5,
+   "second": "ABSTAIN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      0,
+      1,
+      2,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "SINK_EXEC"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "tree_sitter_powershell-0.26.4.tar.gz",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 0.4,
+   "main_reason_categories": [
+    "coverage_unsupported",
+    "manifest_extra"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 0.4,
+   "second": "ABSTAIN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "triad-1.0.4-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 0.7,
+   "main_reason_categories": [
+    "unresolved_dynamic_exec"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 0.8,
+   "second": "ABSTAIN",
+   "second_chain_gate": "ABSTAIN",
+   "second_top": [
+    {
+     "beats": [
+      0,
+      1,
+      0,
+      2
+     ],
+     "why": "",
+     "gate": "ABSTAIN",
+     "facts": [
+      "AMB"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "tsdownsample-0.1.5.1.tar.gz",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 0.6,
+   "main_reason_categories": [
+    "build_config_unrecognized",
+    "build_requires_unrecognized",
+    "coverage_unsupported",
+    "unresolved_reference"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 0.6,
+   "second": "ABSTAIN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "S_ENC"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "twilio-9.14.1-py2.py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 28.2,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 30.0,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      2,
+      0,
+      2,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "S_SECRET",
+      "SINK_NET"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "typeguard-4.7.0-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.7,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.9,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "types_aioboto3-15.5.0-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 1.7,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 1.2,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "types_boto3-1.45.8-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 1.7,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 1.8,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "types_boto3_lambda-1.45.2-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 1.1,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.9,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "types_jsonschema-4.26.0.20261224-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.5,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.5,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "types_psutil-7.2.2.20261223-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.7,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.7,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "types_tabulate-0.10.0.20261223-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.4,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.4,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "types_ujson-5.10.0.20250822-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.4,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.4,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "unidiff-1.0.1-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.4,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.4,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "vercel_headers-0.8.0-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.4,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.4,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      1,
+      1,
+      0,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "S_ENC"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "w3lib-2.6.0-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.5,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.5,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      1,
+      1,
+      0,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "S_ENC"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "wadler_lindig-0.1.8-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.4,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.5,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "web3-8.0.0-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 2.5,
+   "main_reason_categories": [
+    "ambiguous_dynamic_dispatch",
+    "coverage_too_large",
+    "coverage_unsupported"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 2.8,
+   "second": "ABSTAIN",
+   "second_chain_gate": "ABSTAIN",
+   "second_top": [
+    {
+     "beats": [
+      0,
+      1,
+      0,
+      2
+     ],
+     "why": "",
+     "gate": "ABSTAIN",
+     "facts": [
+      "AMB"
+     ]
+    }
+   ],
+   "second_incomplete": [
+    "call_cap_files"
+   ],
+   "second_errors": 0
+  },
+  {
+   "name": "webob-1.8.11-py2.py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 1.0,
+   "main_reason_categories": [
+    "unresolved_dynamic_exec"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 1.2,
+   "second": "ABSTAIN",
+   "second_chain_gate": "ABSTAIN",
+   "second_top": [
+    {
+     "beats": [
+      2,
+      1,
+      0,
+      2
+     ],
+     "why": "",
+     "gate": "ABSTAIN",
+     "facts": [
+      "S_SECRET",
+      "AMB"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "workos-11.1.1-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 4.6,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 5.7,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      2,
+      1,
+      2,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "S_SECRET",
+      "S_ENC",
+      "SINK_NET"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "xgboost-3.5.0.tar.gz",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 2.2,
+   "main_reason_categories": [
+    "ambiguous_dynamic_dispatch",
+    "build_config_unrecognized",
+    "build_requires_unrecognized",
+    "coverage_unsupported"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 2.7,
+   "second": "ABSTAIN",
+   "second_chain_gate": "ABSTAIN",
+   "second_top": [
+    {
+     "beats": [
+      0,
+      1,
+      0,
+      2
+     ],
+     "why": "",
+     "gate": "ABSTAIN",
+     "facts": [
+      "AMB"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "xgboost_cpu-3.5.0.tar.gz",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 2.2,
+   "main_reason_categories": [
+    "ambiguous_dynamic_dispatch",
+    "build_config_unrecognized",
+    "build_requires_unrecognized",
+    "coverage_unsupported"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 2.9,
+   "second": "ABSTAIN",
+   "second_chain_gate": "ABSTAIN",
+   "second_top": [
+    {
+     "beats": [
+      0,
+      1,
+      0,
+      2
+     ],
+     "why": "",
+     "gate": "ABSTAIN",
+     "facts": [
+      "AMB"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "xlsxwriter-3.3.7-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 1.9,
+   "main_reason_categories": [
+    "ambiguous_dynamic_dispatch"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 2.3,
+   "second": "ABSTAIN",
+   "second_chain_gate": "ABSTAIN",
+   "second_top": [
+    {
+     "beats": [
+      0,
+      1,
+      0,
+      2
+     ],
+     "why": "",
+     "gate": "ABSTAIN",
+     "facts": [
+      "AMB"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "yaml_config-0.1.5-py2.py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "CLEAN",
+   "main_exit": 0,
+   "main_seconds": 0.5,
+   "main_reason_categories": [],
+   "on_status": "SCANNED",
+   "main_on": "CLEAN",
+   "on_seconds": 0.4,
+   "second": "CLEAN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      2,
+      1,
+      0,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "S_SECRET"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "youtube_transcript_api-1.2.6-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 0.6,
+   "main_reason_categories": [
+    "coverage_unsupported"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 0.6,
+   "second": "ABSTAIN",
+   "second_chain_gate": "CLEAN",
+   "second_top": [
+    {
+     "beats": [
+      2,
+      1,
+      1,
+      0
+     ],
+     "why": "",
+     "gate": "CLEAN",
+     "facts": [
+      "S_SECRET",
+      "HIT_AUTO",
+      "SINK_SOFT",
+      "FLOW"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  },
+  {
+   "name": "zenpy-2.0.57-py3-none-any.whl",
+   "status": "SCANNED",
+   "main": "ABSTAIN",
+   "main_exit": 3,
+   "main_seconds": 1.2,
+   "main_reason_categories": [
+    "ambiguous_dynamic_dispatch"
+   ],
+   "on_status": "SCANNED",
+   "main_on": "ABSTAIN",
+   "on_seconds": 1.4,
+   "second": "ABSTAIN",
+   "second_chain_gate": "ABSTAIN",
+   "second_top": [
+    {
+     "beats": [
+      2,
+      1,
+      0,
+      2
+     ],
+     "why": "",
+     "gate": "ABSTAIN",
+     "facts": [
+      "S_SECRET",
+      "AMB"
+     ]
+    }
+   ],
+   "second_incomplete": [],
+   "second_errors": 0
+  }
+ ]
+}
