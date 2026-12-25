@@ -27,7 +27,8 @@ jobs:
 
       # scan exits 1 on ALERT and 4 on ERROR. ABSTAIN passes here: use `guard` to block refusals as well.
       - name: Run Mimi offline deterministic scan
-        run: python mimi.py scan . --git-history --max-commits 50 --fail-on-alert
+        # -I: nothing that sits next to mimi.py in the checkout can be imported in place of a standard-library module
+        run: python -I mimi.py scan . --git-history --max-commits 50 --fail-on-alert
 
       # Optional Stage-2 AI Triage (the providers implemented are OpenAI and Gemini).
       # Only invoked when Stage-1 emits ABSTAIN (gray-zone) or ALERT.

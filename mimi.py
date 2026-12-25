@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mimi (咪咪大王) v1.1.2-rc6 — 专搞一切花里胡哨
+"""Mimi (咪咪大王) v1.1.2-rc7 — 专搞一切花里胡哨
 
 Unified zero-dependency algebraic & AST supply-chain, CI workflow, git-history
 laundering, and AI-agent Skill security guard.
@@ -21,12 +21,35 @@ Runtime guarantees:
   - 100% static analysis; never executes any scanned file or sample.
   - Default mode (`--ai-triage none`) performs zero network calls.
 """
-from __future__ import annotations
+import sys as _sys
+
+# This file used to begin with `from __future__ import annotations`. That statement has to be the first one
+# in a module, and it is itself an import of a standard-library module (`__future__`) that happens before
+# anything below can run. It was removed so that the block below really is the first thing executed.
+if (__name__ == "__main__" and _sys.path and not _sys.flags.isolated
+        and not getattr(_sys.flags, "safe_path", False) and not getattr(_sys, "frozen", False)):
+    # Run as a program, Python puts one more folder at the front of the module search path: the folder
+    # this file is in. A file there named like a standard-library module (configparser.py, json.py)
+    # would be imported in its place and run. This tool needs nothing but the standard library, so
+    # that entry is dropped before anything is imported. It is what `python -P` does; `sys` is built
+    # in and cannot be replaced this way. The entry is left alone only when it is the standard library
+    # itself (an embedding program that added no such folder).
+    _first = _sys.path[0].replace("\\", "/").rstrip("/").lower()
+    _stdlib = str(getattr(_sys.modules.get("os"), "__file__", "") or "").replace("\\", "/").rpartition("/")[0].lower()
+    _leaf = _first.rpartition("/")[2]
+    _homes = tuple(str(getattr(_sys, n_, "") or "").replace("\\", "/").rstrip("/").lower()
+                   for n_ in ("base_prefix", "prefix", "exec_prefix", "base_exec_prefix"))
+    _is_stdlib_zip = (_leaf.startswith("python3") and _leaf.endswith(".zip") and _leaf[7:-4].isdigit()
+                      and any(h_ and _first.startswith(h_ + "/") for h_ in _homes))
+    if not (_stdlib and _first == _stdlib) and not _is_stdlib_zip:
+        del _sys.path[0]
 
 import argparse
 import ast
 import base64
 import codecs
+import contextlib
+import io
 import configparser
 import csv
 from email.parser import HeaderParser
@@ -42,6 +65,7 @@ import signal
 import stat
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -69,7 +93,7 @@ except ImportError:  # pragma: no cover - Python 3.10
 
 APP_NAME = "Mimi (咪咪大王)"
 APP_SLOGAN = "专搞一切花里胡哨 — Zero-Dependency Algebraic & AST Supply-Chain Guard"
-VERSION = "1.1.2-rc6"
+VERSION = "1.1.2-rc7"
 SPDX_LICENSE = "LicenseRef-Mimi-NC-1.0"
 FOUNDATION_DOI = "10.5281/zenodo.25537529"
 # --second-opinion: also judge each unit with the influence graph and report it beside the verdict. Off by default;
@@ -5587,6 +5611,257 @@ _GIT_SAFE_CONFIG = tuple(
 )
 
 
+_SCAN_ROOTS: List[str] = []   # the targets of this run; no program is ever started from inside them
+_PROGRAM_CACHE: Dict[Tuple[object, ...], Optional[str]] = {}
+_GIT_NOT_TRUSTED = ("git executable not found on a trusted PATH entry (empty and relative entries, the current "
+                    "directory and anything inside the scanned target or its repository are never searched)")
+
+
+def _split_path_var(value: str, sep: str, quoted: bool) -> List[str]:
+    """The entries of a PATH value. On Windows an entry may be wrapped in double quotes, and a quoted
+    entry may contain the separator."""
+    if not quoted:
+        return value.split(sep)
+    out: List[str] = []
+    cur: List[str] = []
+    in_quotes = False
+    for ch in value:
+        if ch == '"':
+            in_quotes = not in_quotes
+        elif ch == sep and not in_quotes:
+            out.append("".join(cur))
+            cur = []
+        else:
+            cur.append(ch)
+    out.append("".join(cur))
+    return [e.strip() for e in out]
+
+
+def _plain_win_path(path: str) -> str:
+    """The long spelling of a Windows path names the same place: \\\\?\\C:\\x is C:\\x, and
+    \\\\?\\UNC\\server\\share is \\\\server\\share."""
+    if path.startswith("\\\\?\\UNC\\"):
+        return "\\\\" + path[8:]
+    if path.startswith("\\\\?\\"):
+        return path[4:]
+    return path
+
+
+def _spellings(path: str, nt: bool = (os.name == "nt")) -> List[str]:
+    """A location as it was written (made absolute, links not followed) and as it resolves. A folder
+    that is inside a target under either spelling is inside it."""
+    out: List[str] = []
+    for fn in (os.path.abspath, os.path.realpath):
+        try:
+            v = fn(path)
+        except (OSError, ValueError):
+            continue
+        v = os.path.normcase(_plain_win_path(v) if nt else v)
+        if v not in out:
+            out.append(v)
+    return out
+
+
+def _same_place(a: str, b: str) -> bool:
+    if a == b:
+        return True
+    try:
+        return os.path.samefile(a, b)
+    except (OSError, ValueError):
+        return False
+
+
+def _is_under(paths: Sequence[str], roots: Sequence[str]) -> bool:
+    """Whether a location is one of the roots or lies inside one. Compared as text first, then by file
+    identity on every ancestor, so that another spelling of the same folder (letter case on macOS, 8.3
+    names, a subst drive, a junction) is still recognised."""
+    for p_ in paths:
+        for r_ in roots:
+            if p_ == r_ or p_.startswith(r_ if r_.endswith(os.sep) else r_ + os.sep):
+                return True
+    for p_ in paths:
+        cur = p_
+        for _ in range(64):
+            if any(_same_place(cur, r_) for r_ in roots):
+                return True
+            parent = os.path.dirname(cur)
+            if not parent or parent == cur:
+                break
+            cur = parent
+    return False
+
+
+def _enclosing_repository(path: str) -> Optional[str]:
+    """The nearest folder at or above `path` that is a repository (see `_enclosing_repositories`)."""
+    found = _enclosing_repositories(path)
+    return found[0] if found else None
+
+
+def _looks_like_git_dir(path: str) -> bool:
+    try:
+        return (os.path.isfile(os.path.join(path, "HEAD")) and os.path.isdir(os.path.join(path, "objects"))
+                and os.path.isdir(os.path.join(path, "refs")))
+    except (OSError, ValueError):
+        return False
+
+
+def _repository_behind(there: str) -> List[str]:
+    """The places a git directory named from elsewhere stands for: itself, and going upward the first
+    repository it is part of (`main/.git/worktrees/x` -> `main`; `store.git/worktrees/x` -> `store.git`)."""
+    out = [there]
+    cur = there
+    for _ in range(6):
+        if os.path.basename(cur) == ".git":
+            out.append(os.path.dirname(cur))
+            break
+        if _looks_like_git_dir(cur):
+            out.append(cur)
+            break
+        up = os.path.dirname(cur)
+        if not up or up == cur:
+            break
+        cur = up
+    return out
+
+
+def _enclosing_repositories(path: str) -> List[str]:
+    """Every folder at or above `path` that holds a `.git` entry or is itself a bare repository, nearest
+    first. History is read from the whole repository, so the whole repository is off limits as a place
+    to start programs from. All of them count, not only the nearest: an empty `.git` folder placed in a
+    sub-folder is skipped by git, which then reads the repository above. A `.git` that is a file (a
+    linked work tree) names the real repository; that one is added as well."""
+    out: List[str] = []
+    cur = path
+    for _ in range(64):
+        try:
+            marker = os.path.join(cur, ".git")
+            if os.path.lexists(marker) or _looks_like_git_dir(cur):
+                if cur not in out:
+                    out.append(cur)
+            named: List[str] = []
+            if os.path.islink(marker):   # a `.git` that is a link: the repository it leads to is read
+                named.append(os.path.realpath(marker))
+            elif os.path.isfile(marker):
+                with open(marker, "rb") as fh:
+                    head = fh.read(4096).decode("utf-8", errors="replace")
+                line = (head[7:].splitlines() or [""])[0].strip() if head.startswith("gitdir:") else ""
+                if line:
+                    named.append(os.path.normpath(os.path.join(cur, line)))
+            for there in named:
+                for place in _repository_behind(os.path.normcase(there)):
+                    if place and place not in out:
+                        out.append(place)
+        except Exception:   # whatever a hostile `.git` entry provokes, the folder itself stays off limits
+            if cur not in out:
+                out.append(cur)
+        parent = os.path.dirname(cur)
+        if not parent or parent == cur:
+            break
+        cur = parent
+    return out
+
+
+def _link_hops(path: str) -> List[str]:
+    """Where a link points, and where that points, and so on: every stop on the way, as written."""
+    out: List[str] = []
+    drive, rest = os.path.splitdrive(os.path.abspath(path))
+    pending = [c for c in rest.replace("/", os.sep).split(os.sep) if c]
+    cur = drive + os.sep
+    budget = 64
+    while pending:   # the way the system walks a path: one component at a time, links expanded where met
+        part = pending.pop(0)
+        if part == ".":
+            continue
+        if part == "..":
+            cur = os.path.dirname(cur) or cur
+            continue
+        nxt = os.path.join(cur, part)
+        try:
+            target = os.readlink(nxt)
+        except (OSError, ValueError, AttributeError):
+            cur = nxt
+            continue
+        budget -= 1
+        if budget < 0:
+            break
+        if os.name == "nt":
+            target = _plain_win_path(target)
+        if os.path.isabs(target):
+            t_drive, t_rest = os.path.splitdrive(target)
+            shown = target
+            cur = (t_drive or drive) + os.sep
+        else:
+            t_rest = target
+            shown = os.path.join(cur, target)
+        pending = [c for c in t_rest.replace("/", os.sep).split(os.sep) if c] + pending
+        out.append(os.path.normcase(os.path.normpath(shown)))
+    return out
+
+
+def _forbidden_places(extra_roots: Sequence[str]) -> List[str]:
+    out: List[str] = []
+    for root in list(_SCAN_ROOTS) + [str(x) for x in extra_roots]:
+        for form in _spellings(root):
+            for place in [form] + _enclosing_repositories(form):
+                if place and place not in out:
+                    out.append(place)
+    return out
+
+
+def _find_trusted_program(name: str, extra_roots: Sequence[str] = ()) -> Optional[str]:
+    """Absolute path of `name` on PATH, or None.
+
+    A bare program name is resolved by the operating system, and on Windows that search starts in the
+    current directory: a `git.exe` placed in the directory being scanned would be run. The search is
+    therefore done here. Skipped: empty entries, `.`, entries that are not absolute, the current
+    directory, and every entry that is inside a scan target or inside the repository a target belongs
+    to, whether as written or after following links. A candidate file is held to the same test. On
+    Windows only `<name>.exe` is accepted (no script wrappers). With no PATH at all, POSIX falls back
+    to the system default (`os.defpath`); Windows finds nothing."""
+    try:
+        cwd_forms = _spellings(os.getcwd())
+    except OSError:
+        cwd_forms = []
+    forbidden = _forbidden_places(extra_roots)
+    path_var = os.environ.get("PATH")
+    if path_var is None:
+        path_var = "" if os.name == "nt" else os.defpath
+    key = (name, path_var, tuple(cwd_forms), tuple(forbidden))
+    if key in _PROGRAM_CACHE:
+        return _PROGRAM_CACHE[key]
+    found: Optional[str] = None
+    file_name = name + ".exe" if os.name == "nt" else name
+    for entry in _split_path_var(path_var, os.pathsep, os.name == "nt"):
+        if os.name == "nt":
+            entry = _plain_win_path(entry)
+        if not entry or entry == "." or not os.path.isabs(entry):
+            continue
+        if os.name == "nt" and not os.path.splitdrive(entry)[0]:
+            continue   # "\\tools" is relative to whatever the current drive is
+        try:
+            folder = os.path.realpath(entry)
+        except (OSError, ValueError):
+            continue
+        forms = _spellings(entry)
+        forms += [h for h in _link_hops(os.path.abspath(entry)) if h not in forms]
+        if not forms or any(_same_place(f, c) for f in forms for c in cwd_forms) or _is_under(forms, forbidden):
+            continue
+        cand = os.path.join(folder, file_name)
+        try:
+            if not os.path.isfile(cand) or (os.name != "nt" and not os.access(cand, os.X_OK)):
+                continue
+            real_parent = os.path.dirname(os.path.realpath(cand))
+        except (OSError, ValueError):
+            continue
+        cand_forms = _spellings(cand) + _link_hops(cand)
+        if _is_under(cand_forms, forbidden) or any(_same_place(real_parent, c) for c in cwd_forms):
+            continue
+        found = cand
+        break
+    _PROGRAM_CACHE[key] = found
+    return found
+
+
 def _git_read(
     repo_dir: Path, args: Sequence[str], timeout: float, stdin: Optional[bytes] = None, limit: Optional[int] = None,
 ) -> Tuple[Optional[bytes], Optional[str]]:
@@ -5598,8 +5873,12 @@ def _git_read(
     With `limit`, at most that many bytes of output are read and the command is stopped.
     """
     env = {k: v for k, v in os.environ.items() if k not in _GIT_ENV_DROP}
-    env.update({"GIT_TERMINAL_PROMPT": "0", "GIT_OPTIONAL_LOCKS": "0", "GIT_NO_LAZY_FETCH": "1", "GIT_NO_REPLACE_OBJECTS": "1"})
-    cmd = ["git", "-C", str(repo_dir)] + [x for kv in _GIT_SAFE_CONFIG for x in ("-c", kv)] + list(args)
+    env.update({"GIT_TERMINAL_PROMPT": "0", "GIT_OPTIONAL_LOCKS": "0", "GIT_NO_LAZY_FETCH": "1", "GIT_NO_REPLACE_OBJECTS": "1",
+                "NoDefaultCurrentDirectoryInExePath": "1"})
+    git_exe = _find_trusted_program("git", (str(repo_dir),))
+    if git_exe is None:
+        return None, _GIT_NOT_TRUSTED
+    cmd = [git_exe, "-C", str(repo_dir)] + [x for kv in _GIT_SAFE_CONFIG for x in ("-c", kv)] + list(args)
     try:
         if limit is not None:
             proc = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env=env)
@@ -7443,13 +7722,150 @@ def _build_sarif(report: Dict[str, object]) -> Dict[str, object]:
 
 def _plain(value: object) -> str:
     """A name or reason as one printable token: control characters (line ends, ESC, CR) are escaped so
-    that nothing taken from the scanned tree can start a new line of the report or drive the terminal."""
+    that nothing taken from the scanned tree can start a new line of the report or drive the terminal.
+    A byte of a file name that is not UTF-8 is shown as \\xNN, the same way in every output format."""
     return "".join(ch if (ch >= " " and ch != "\x7f" and not 0x80 <= ord(ch) < 0xA0 and ch not in "\u2028\u2029") else f"\\x{ord(ch):02x}"
-                   for ch in str(value))
+                   for ch in _no_surrogates(str(value)))
+
+
+def _no_surrogates(text: str) -> str:
+    """A file name whose bytes are not UTF-8 reaches Python with one lone surrogate per such byte. A lone
+    surrogate cannot be written as UTF-8, and JSON readers disagree about its escaped form. The byte is
+    written out as the four characters \\xNN instead; any other lone surrogate as \\uNNNN."""
+    if not any(0xD800 <= ord(ch) <= 0xDFFF for ch in text):
+        return text
+    return "".join((f"\\x{ord(ch) - 0xDC00:02x}" if 0xDC80 <= ord(ch) <= 0xDCFF else f"\\u{ord(ch):04x}")
+                   if 0xD800 <= ord(ch) <= 0xDFFF else ch for ch in text)
+
+
+def _json_safe(obj: object) -> object:
+    if isinstance(obj, str):
+        return _no_surrogates(obj)
+    if isinstance(obj, dict):
+        return {(_no_surrogates(k) if isinstance(k, str) else k): _json_safe(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [_json_safe(v) for v in obj]
+    return obj
+
+
+_OUTPUT_PATH: List[Optional[str]] = [None]   # -o/--output: the report goes to this file and not to stdout
+_FORCED_BANNER_LEVEL: List[Optional[int]] = [None]
+
+
+def _banner_level() -> int:
+    """What the place the text report goes to can show: 2 everything, 1 the Chinese name and the dash but
+    not the cat, 0 ASCII only."""
+    if _FORCED_BANNER_LEVEL[0] is not None:
+        return _FORCED_BANNER_LEVEL[0]
+    if _OUTPUT_PATH[0] is not None:
+        return 2   # a report file is always UTF-8
+    enc = getattr(sys.stdout, "encoding", None) or "utf-8"
+    level = 0
+    for lv, probe in ((1, "\u54aa\u54aa\u5927\u738b\u4e13\u641e\u4e00\u5207\u82b1\u91cc\u80e1\u54e8\u2014\u00b7"), (2, "\U0001f431")):
+        try:
+            probe.encode(enc)
+        except (UnicodeEncodeError, LookupError):
+            break
+        level = lv
+    return level
+
+
+def _stdout_takes_unicode() -> bool:
+    return _banner_level() >= 1
+
+
+def _banner_name() -> str:
+    return (f"🐱 {APP_NAME}", APP_NAME, "Mimi")[2 - _banner_level()]
+
+
+def _deliver_text(text: str) -> None:
+    """Hand finished report text to its reader: the file named with -o/--output, else stdout.
+    The file is UTF-8 without a byte order mark, written beside its final name and then moved into place,
+    so a reader never finds half a report. Raises when the report cannot be delivered."""
+    path = _OUTPUT_PATH[0]
+    if path is None:
+        sys.stdout.write(text)
+        return
+    data = text.encode("utf-8", errors="backslashreplace")
+    tmp: Optional[str] = None
+    try:
+        try:
+            st = os.stat(path)   # follows links: /dev/stdout is a link to a device
+        except (OSError, ValueError):
+            st = None
+        if st is not None and stat.S_ISDIR(st.st_mode):
+            raise IsADirectoryError(path)
+        through = st is not None and not stat.S_ISREG(st.st_mode)
+        if st is not None and not through and os.path.islink(path):
+            stops = [os.path.normcase(os.path.abspath(path))] + _link_hops(path)
+            through = any(x.startswith(("/dev/", "/proc/")) for x in stops)   # /dev/stdout redirected to a file
+            for fd_ in (1, 2):
+                try:
+                    own = os.fstat(fd_)
+                    through = through or (own.st_dev, own.st_ino) == (st.st_dev, st.st_ino)
+                except OSError:
+                    pass
+        if through:
+            with open(path, "wb") as fh:   # a device, a pipe, or a link to this process's output: written to, never replaced
+                fh.write(data)
+            return
+        if st is not None and not _error_may_replace(path):
+            _warn(f"mimi: {_plain(path)} exists and is not a Mimi report; it was left untouched")
+            raise FileExistsError(path)
+        if st is not None and not os.path.islink(path):
+            mode = stat.S_IMODE(st.st_mode)   # an existing report keeps its permissions
+        else:
+            mask = os.umask(0)
+            os.umask(mask)
+            mode = 0o666 & ~mask
+        fd, tmp = tempfile.mkstemp(prefix=".mimi-report-", suffix=".tmp", dir=os.path.dirname(path) or ".")
+        with os.fdopen(fd, "wb") as fh:
+            fh.write(data)
+            fh.flush()
+            try:
+                os.fsync(fh.fileno())
+            except OSError:
+                pass
+        try:
+            os.chmod(tmp, mode)   # mkstemp makes the file private; a report is an ordinary file
+        except OSError:
+            pass
+        os.replace(tmp, path)
+    except BaseException as exc:
+        if tmp is not None:
+            try:
+                os.unlink(tmp)
+            except OSError:
+                pass
+        if isinstance(exc, Exception) and not isinstance(exc, FileExistsError):
+            _warn(f"mimi: the report could not be written to {_plain(path)} ({type(exc).__name__})")
+        raise
+
+
+_DS_STORE_HINT = (
+    "A file named .DS_Store is normally desktop metadata written by macOS Finder. It was not read and is not "
+    "vouched for, so this refusal stands. If the folder is yours, delete the file and scan again "
+    "(macOS/Linux: find <folder> -name .DS_Store -type f -delete). If it arrived inside someone else's "
+    "package, it is theirs to explain."
+)
+
+
+def _hints_for(reasons: object) -> List[str]:
+    """Plain-language notes for refusals that have a known, harmless everyday cause. A note changes
+    neither the reason nor the verdict."""
+    for r in (reasons if isinstance(reasons, (list, tuple)) else []):
+        r_ = str(r)
+        if r_.startswith("coverage_unsupported:") and posixpath.basename(r_.split(":", 1)[1].replace("\\", "/")) == ".DS_Store":
+            return [_DS_STORE_HINT]
+    return []
 
 
 def _print_text_report(report: Dict[str, object]) -> None:
-    print(f"🐱 咪咪大王 (Mimi v{VERSION}) · 专搞一切花里胡哨 [License: Mimi-NC-1.0]")
+    uni = _stdout_takes_unicode()
+    if uni:
+        print(("🐱 " if _banner_level() >= 2 else "") + f"咪咪大王 (Mimi v{VERSION}) · 专搞一切花里胡哨 [License: Mimi-NC-1.0]")
+    else:   # a console or pipe that cannot show the line above gets one it can show, not escape codes
+        print(f"Mimi v{VERSION} [License: Mimi-NC-1.0]")
     print(
         f"   Verdict: {report['overall_verdict']} | Units: {report['units_scanned']} "
         f"| Files: {report['total_files']} | CLEAN: {report['clean_count']} "
@@ -7466,7 +7882,7 @@ def _print_text_report(report: Dict[str, object]) -> None:
             f"digest={r.get('path_digest_40B', '-')} gate={r.get('gate_plan', '-')}"
         )
         if r.get("coverage_profile") == "strict_package":
-            print(f"            coverage: {'complete within supported text scope' if r.get('coverage_complete') else 'INCOMPLETE — manual review required'}")
+            print(f"            coverage: {'complete within supported text scope' if r.get('coverage_complete') else ('INCOMPLETE — manual review required' if uni else 'INCOMPLETE - manual review required')}")
         else:
             print(f"            coverage: source-scan profile only, {r.get('files_not_read', 0)} file(s) and "
                   f"{len(r.get('dirs_not_read', []) or [])} director(ies) not read; CLEAN here is not a gate result (use guard)")
@@ -7478,6 +7894,8 @@ def _print_text_report(report: Dict[str, object]) -> None:
             print(f"            - {_plain(reason)}")
         if len(shown) > 8:
             print(f"            ... {len(shown) - 8} more (use --format json for the full list)")
+        for hint_ in (r.get("hints") or []):
+            print(f"            note: {_plain(hint_)}")
         so_ = r.get("second_opinion")
         if isinstance(so_, dict):
             top_ = so_.get("top")
@@ -7515,13 +7933,18 @@ def _cmd_scan_or_guard(args: argparse.Namespace) -> int:
         return _usage_error(args, "bad_ai_triage", f"Invalid --ai-triage provider: {args.ai_triage} (choose none|prompts|openai|gemini)")
 
     raw_targets = [Path(t) for t in args.targets]
+    _SCAN_ROOTS[:] = [str(t) for t in raw_targets]
     if not raw_targets:
         if args.command == "guard":
             return _usage_error(args, "no_target", "Usage: mimi guard <dir-or-file>")
         raw_targets = _default_skill_roots()
+        _SCAN_ROOTS[:] = [str(t) for t in raw_targets]
         if not raw_targets:
             if args.format == "text":
-                print(f"🐱 {APP_NAME} v{VERSION}: no default local skill directories found.")
+                try:
+                    _deliver_text(f"{_banner_name()} v{VERSION}: no default local skill directories found.\n")
+                except Exception:
+                    _OUTPUT_FAILED[0] = True
             else:   # nothing was scanned: a report that says so, not a bare sentence where JSON was asked for
                 _emit_report({
                     "tool": APP_NAME, "slogan": APP_SLOGAN, "version": VERSION, "license": SPDX_LICENSE, "mode": args.command,
@@ -7708,6 +8131,10 @@ def _cmd_scan_or_guard(args: argparse.Namespace) -> int:
         "results": results,
         "git_history": git_history,
     }
+    for r_ in results:
+        hints_ = _hints_for(r_.get("reasons"))
+        if hints_:
+            r_["hints"] = hints_
     _emit_report(report, args.format)
 
     if args.command == "guard":
@@ -7724,6 +8151,7 @@ def _warn(text: str) -> None:
     """Write to stderr if there is one. A closed stderr must not turn a result into a second report."""
     try:
         if sys.stderr is not None:
+            text = "\n".join(_plain(line) for line in text.split("\n"))
             sys.stderr.write(text if text.endswith("\n") or not text else text + "\n")
     except Exception:
         pass
@@ -7732,30 +8160,40 @@ def _warn(text: str) -> None:
 def _usage_error(args: argparse.Namespace, reason: str, message: str) -> int:
     """A request that cannot be carried out: exit 4, never ALERT's code. With --format json or sarif the
     caller also gets an ERROR report it can parse, not an empty stdout."""
-    _warn(message)
-    if str(getattr(args, "format", "text")) in ("json", "sarif"):
+    _warn(_plain(message))
+    if str(getattr(args, "format", "text")) in ("json", "sarif") or _OUTPUT_PATH[0] is not None:
         return _emit_error_report(args, reason)
     return EXIT_ERROR
 
 
 def _emit_json(obj: object) -> None:
-    text = json.dumps(obj, ensure_ascii=False, indent=2)
-    try:
-        text.encode(getattr(sys.stdout, "encoding", None) or "utf-8")
-    except (UnicodeEncodeError, LookupError):
-        text = json.dumps(obj, ensure_ascii=True, indent=2)  # legacy console/pipe encodings stay valid JSON
-    print(text)
+    """Machine-readable output is plain ASCII: every character outside ASCII is a \\uXXXX escape. ASCII is
+    valid UTF-8 and reads the same in every console code page, so the bytes a parser receives do not
+    depend on the system the report was made on."""
+    text = json.dumps(_json_safe(obj), ensure_ascii=True, indent=2) + "\n"
+    raw = getattr(sys.stdout, "buffer", None) if _OUTPUT_PATH[0] is None else None
+    if raw is None:
+        _deliver_text(text)
+        return
+    sys.stdout.flush()
+    raw.write(text.encode("ascii"))
+    raw.flush()
 
 
 def _emit_report(report: Dict[str, object], fmt: str) -> None:
-    if sys.stdout is None:   # started with its standard output closed: nothing can be delivered
+    if sys.stdout is None and _OUTPUT_PATH[0] is None:   # started with its standard output closed: nothing can be delivered
         _OUTPUT_FAILED[0] = True
         return
     try:
         if fmt == "json":
             _emit_json(report)
         elif fmt == "sarif":
-            _emit_json(_build_sarif(report))
+            _emit_json(_build_sarif(_json_safe(report)))  # type: ignore[arg-type]
+        elif _OUTPUT_PATH[0] is not None:
+            buf_ = io.StringIO()
+            with contextlib.redirect_stdout(buf_):
+                _print_text_report(report)
+            _deliver_text(buf_.getvalue())
         else:
             _print_text_report(report)
         if sys.stdout is not None:
@@ -7764,8 +8202,37 @@ def _emit_report(report: Dict[str, object], fmt: str) -> None:
         _OUTPUT_FAILED[0] = True
 
 
+def _error_may_replace(path: str) -> bool:
+    """A request that failed writes its ERROR report into the -o file only when nothing is lost by it:
+    the file does not exist, is empty, is a device, or holds an earlier Mimi report. A mistyped command
+    line (`guard -o precious.py`) must not cost the user a file."""
+    try:
+        st = os.stat(path)
+    except (OSError, ValueError):
+        return not os.path.lexists(path)
+    if not stat.S_ISREG(st.st_mode):
+        return not stat.S_ISDIR(st.st_mode)
+    if st.st_size == 0:
+        return True
+    try:
+        with open(path, "rb") as fh:
+            head = fh.read(4096)
+    except OSError:
+        return False
+    first = head.split(b"\n", 1)[0]
+    name_ = (b'"Mimi (\\u54aa\\u54aa\\u5927\\u738b)"', '"Mimi (咪咪大王)"'.encode("utf-8"))   # as written by rc7, and by rc6
+    return (any(b'"tool": ' + n_ in head for n_ in name_)
+            or (b'"$schema"' in head and any(b'"name": ' + n_ in head for n_ in name_))
+            or ((b"(Mimi v" in first or first.startswith(b"Mimi v")) and b"[License: Mimi-NC" in first))
+
+
 def _emit_error_report(args: argparse.Namespace, reason: str) -> int:
     """Report a scan that did not complete. ERROR is a result of its own and never a pass."""
+    if _OUTPUT_PATH[0] is not None and not _error_may_replace(_OUTPUT_PATH[0]):
+        _warn(f"mimi: {_plain(_OUTPUT_PATH[0])} was left untouched: it exists and is not a Mimi report")
+        _OUTPUT_PATH[0] = None
+        if str(getattr(args, "format", "text")) not in ("json", "sarif"):
+            return EXIT_ERROR
     targets = [str(t) for t in (getattr(args, "targets", None) or ["."])]
     report: Dict[str, object] = {
         "tool": APP_NAME, "slogan": APP_SLOGAN, "version": VERSION, "license": SPDX_LICENSE,
@@ -7817,8 +8284,11 @@ def _run_guard_supervised(args: argparse.Namespace) -> int:
     if getattr(args, "second_opinion", False):
         cmd.append("--second-opinion")
     cmd += ["--", *[str(t) for t in args.targets]]
+    if args.format == "text" and _banner_level() < 2:   # the worker writes to a UTF-8 pipe and cannot see this terminal
+        cmd[cmd.index("--"):cmd.index("--")] = ["--banner-level", str(_banner_level())]
     env = dict(os.environ)
     env[_WORKER_ENV] = "1"   # a worker is a worker only when the supervisor says so, and it never supervises
+    env["NoDefaultCurrentDirectoryInExePath"] = "1"
     group = {"start_new_session": True} if os.name == "posix" else {"creationflags": getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)}
     try:
         proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, stdin=subprocess.DEVNULL, env=env, **group)
@@ -7874,18 +8344,20 @@ def _run_guard_supervised(args: argparse.Namespace) -> int:
         tail = (err.strip().splitlines() or ["no output"])[-1][:160]
         if proc.returncode == EXIT_ERROR and not out.strip():
             _warn(err)  # usage or target error already explained by the worker
+            if _OUTPUT_PATH[0] is not None:   # a report file was asked for: it gets the ERROR, not an older report
+                return _emit_error_report(args, "request_not_carried_out")
             return EXIT_ERROR
         return _emit_error_report(args, f"worker_failed:exit={proc.returncode}:{_plain(tail)}")
     try:
         if isinstance(parsed_out, dict) and args.format == "json":
             parsed_out["supervised"] = True          # analysis ran in a separate interpreter under the time budget
             parsed_out["time_budget_s"] = budget
-        if sys.stdout is None:   # nowhere to deliver the worker's report: not a pass
+        if sys.stdout is None and _OUTPUT_PATH[0] is None:   # nowhere to deliver the worker's report: not a pass
             _OUTPUT_FAILED[0] = True
         elif parsed_out is not None:
             _emit_json(parsed_out)
         else:
-            sys.stdout.write(out)
+            _deliver_text(out)
         if sys.stdout is not None:
             sys.stdout.flush()
     except Exception:
@@ -7908,20 +8380,23 @@ def _cmd_self_check(_args: argparse.Namespace) -> int:
         and unlearn_check["max_bit_error_H_at_160"] == 0
         and bool(unlearn_check["exact_zero_at_origin"])
     )
-    print(json.dumps({
-        "tool": APP_NAME,
-        "version": VERSION,
-        "license": SPDX_LICENSE,
-        "ok": ok,
-        "monoid_self_check": monoid_check,
-        "unlearning_demo": unlearn_check,
-    }, ensure_ascii=False, indent=2))
+    try:
+        _emit_json({
+            "tool": APP_NAME,
+            "version": VERSION,
+            "license": SPDX_LICENSE,
+            "ok": ok,
+            "monoid_self_check": monoid_check,
+            "unlearning_demo": unlearn_check,
+        })
+    except Exception:
+        _OUTPUT_FAILED[0] = True
     return 0 if ok else 1
 
 
 def _cmd_version(_args: argparse.Namespace) -> int:
-    print(f"🐱 {APP_NAME} v{VERSION}")
-    print(f"Slogan  : {APP_SLOGAN}")
+    print(f"{_banner_name()} v{VERSION}")
+    print(f"Slogan  : {APP_SLOGAN if _stdout_takes_unicode() else APP_SLOGAN.split(' — ', 1)[-1]}")
     print(f"License : {SPDX_LICENSE} (Mimi Noncommercial License 1.0)")
     print(f"DOI Ref : https://doi.org/{FOUNDATION_DOI}")
     return 0
@@ -7930,7 +8405,7 @@ def _cmd_version(_args: argparse.Namespace) -> int:
 class _ArgParser(argparse.ArgumentParser):
     def error(self, message: str):  # argparse exits with 2 by default, which is ALERT's code here
         self.print_usage(sys.stderr)
-        self.exit(EXIT_ERROR, f"{self.prog}: error: {message}\n")
+        self.exit(EXIT_ERROR, f"{self.prog}: error: {_plain(message)}\n")
 
 
 def _configure_stdio() -> None:
@@ -7947,7 +8422,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     raw_argv = list(sys.argv[1:] if argv is None else argv)
     parser = _ArgParser(
         prog="mimi",
-        description=f"{APP_NAME} v{VERSION} — {APP_SLOGAN}",
+        description=(f"{APP_NAME} v{VERSION} — {APP_SLOGAN}" if _stdout_takes_unicode()
+                     else f"Mimi v{VERSION} - {APP_SLOGAN.split(' — ', 1)[-1]}"),
         allow_abbrev=False,
     )
     sub = parser.add_subparsers(dest="command", required=True)
@@ -7977,10 +8453,17 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             help="Also report an experimental second opinion (influence-graph judgment) beside each verdict. "
                  "The verdict and the exit code are never taken from it; its analysis time counts against --time-budget.",
         )
+        p.add_argument("-o", "--output", default=None, metavar="FILE",
+                       help="Write the report to this file instead of stdout: UTF-8 bytes, no byte order mark. Use it where a shell "
+                 "redirection would re-encode the output (PowerShell 5 writes UTF-16). A report that cannot be written "
+                 "is never exit 0.")
         p.add_argument("--in-process", action="store_true", help=argparse.SUPPRESS)
+        p.add_argument("--banner-level", type=int, choices=(0, 1, 2), default=None, help=argparse.SUPPRESS)
         p.set_defaults(func=_cmd_scan_or_guard)
 
     p_check = sub.add_parser("self-check", help="Verify 40B monoid invariants and 640B 0-bit integer unlearning.")
+    p_check.add_argument("-o", "--output", default=None, metavar="FILE",
+                         help="Write the result to this file instead of stdout (UTF-8, no byte order mark).")
     p_check.set_defaults(func=_cmd_self_check)
 
     p_ver = sub.add_parser("version", help="Print version, slogan, DOI, and license info.")
@@ -7990,15 +8473,37 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         parsed = parser.parse_args(raw_argv)
     except SystemExit as exc:
         fmt = "text"
+        out_ = None
         for i_, a_ in enumerate(raw_argv):
+            if a_ == "--":
+                break
             if a_ == "--format" and i_ + 1 < len(raw_argv):
                 fmt = raw_argv[i_ + 1]
             elif a_.startswith("--format="):
                 fmt = a_.split("=", 1)[1]
+            elif a_ in ("-o", "--output") and i_ + 1 < len(raw_argv) and not raw_argv[i_ + 1].startswith("-"):
+                out_ = raw_argv[i_ + 1]
+            elif a_.startswith("--output=") or a_.startswith("-o="):
+                out_ = a_.split("=", 1)[1]
+            elif a_.startswith("-o") and not a_.startswith("--") and len(a_) > 2:
+                out_ = a_[2:]
+        if exc.code not in (0, None) and out_:
+            # the caller asked for a report file: it must not be left holding an older report
+            _OUTPUT_PATH[0] = out_
+            cmd_ = next((a_ for a_ in raw_argv if a_ in ("scan", "guard", "self-check")), "")
+            _emit_error_report(argparse.Namespace(command=cmd_, targets=[], format=(fmt if fmt in ("json", "sarif") else "text"),
+                                                  ai_triage="none"), "usage_error")
+            raise
         if exc.code not in (0, None) and fmt in ("json", "sarif") and raw_argv[:1] in (["scan"], ["guard"]):
             # a command line that could not be read, and a caller that reads JSON: tell it in JSON
             return _emit_error_report(argparse.Namespace(command=raw_argv[0], targets=[], format=fmt, ai_triage="none"), "usage_error")
         raise
+    _OUTPUT_PATH[0] = (str(parsed.output) if getattr(parsed, "output", None) else None)
+    _FORCED_BANNER_LEVEL[0] = getattr(parsed, "banner_level", None)
+    if _OUTPUT_PATH[0] is not None and any(os.path.exists(str(t_)) and _same_place(_OUTPUT_PATH[0], str(t_))
+                                           for t_ in (getattr(parsed, "targets", None) or [])):
+        _OUTPUT_PATH[0] = None   # writing the report there would destroy what was to be read
+        return _usage_error(parsed, "output_is_a_target", "-o/--output names one of the scan targets; nothing was written")
     rc = _dispatch(parsed)
     try:
         if sys.stdout is not None:
