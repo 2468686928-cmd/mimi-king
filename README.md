@@ -1,5 +1,5 @@
-# 🐱 咪咪大王 · Mimi v1.1.2-rc6
-> **Zero-Dependency Algebraic & AST Supply-Chain, CI Workflow, Git-History & AI-Agent Skill Guard.** Read [`SEMANTICS.md`](./SEMANTICS.md) (what the four verdicts mean and declared limits), [`LEDGER.md`](./LEDGER.md) (pre-registered 500-package blind evaluation ledger), and [`RC6_NOTES.md`](./RC6_NOTES.md) (changes since rc5, empirical scope, and open items) before relying on it.
+# 🐱 咪咪大王 · Mimi v1.1.2-rc6 (local review candidate)
+> **Review candidate, not a release.** Built on `release/v1.1.2-rc2` (`ff0a8c8`). Read [`SEMANTICS.md`](./SEMANTICS.md) (what the four verdicts mean, and the declared limits) and [`RC6_NOTES.md`](./RC6_NOTES.md) (what changed since rc5, what was measured, what is unsolved) before relying on it. [`RC5_NOTES.md`](./RC5_NOTES.md) is kept as the record of the previous candidate.
 >
 > - **`guard` 的 CLEAN 和 `scan` 的 CLEAN 不是一回事。** `guard` 的 CLEAN：每个文件都被与其内容相符的分析器读过，没有未解析的行为，包自述的文件清单核对无误，没有规则命中。`scan` 的 CLEAN：在源码扫描会读的那几类文件上没有规则命中，它不是闸门结果；`scan --fail-on-alert` 只拦 ALERT，拒判照常通过。
 >   *`guard` CLEAN and `scan` CLEAN are different statements. `guard`: every file was read by an analyzer matching its content, nothing was left unresolved, the package's own file lists check out, no rule fired. `scan`: no rule fired on the file types the source scan reads; it is not a gate result, and `scan --fail-on-alert` lets ABSTAIN pass.*
@@ -14,7 +14,7 @@
 
 **License:** `Mimi Noncommercial License 1.0 (Mimi-NC-1.0)` — 非商业使用免费，对所有人一视同仁；商业使用须事先取得著作权人的书面许可。See [`LICENSE`](./LICENSE) and [`ai.txt`](./ai.txt).  
 
-![Mimi v1.1.2-rc6 实测数据对比总览](./assets/mimi_benchmark_zh.png)
+![Mimi v1.1.1 实测数据对比总览](./assets/mimi_benchmark_zh.png)
 
 ---
 
@@ -30,25 +30,9 @@
 
 ---
 
-## v1.1.2-rc6 预注册 500 包双盲实测总账 / Pre-Registered 500-Package Blind Evaluation (`2026-12-25`)
+## 离线沙箱与实网普查总账 / Verified Benchmarks
 
-Before downloading a single test archive, `mimi.py` (`sha256: 089ae1c40a2a8a6f858f6fa3e5ed17f46e0662bd001617b807ddbe00f1981df4`), the 11-definition algebraic core fingerprint (`411d9aa52465fd7e71da1d5bb2f345d8e23fe67edb410891ab8cd0a144800533`), package selection lists, and 16 quantitative expectation intervals were locked in [`evidence/PREREG_E.md`](./evidence/PREREG_E.md). Full raw counts and failure/refusal tables are in [`LEDGER.md`](./LEDGER.md):
-
-| Pre-Registered Blind Set (`guard` mode, 120s budget) | `ALERT` | `ABSTAIN` | `ERROR` | `CLEAN` | Notes |
-| :--- | :---: | :---: | :---: | :---: | :--- |
-| **Wild PyPI Malware Group E (`300` unseen, `5 + 36j`) — Primary** | **`254` (`84.7%`)** | `36` (`12.0%`) | **`0`** | `10` (`3.3%`) | **`96.7%` (`290/300`) blocked in `guard`**; consistent with blind C (`252/300`) & D (`249/299`) |
-| **Wild PyPI Malware Group E (`300` unseen) — `--second-opinion`** | **`251` (`83.7%`)** | `37` (`12.3%`) | **`0`** | `12` (`4.0%`) | Directed causal graph + 4-beat 3-bit gate (`-1.0%` vs primary) |
-| **Top PyPI Benign Holdout (`200` unseen, `3 + 15i`) — Primary** | **`13` (`6.5%`)** | `79` (`39.5%`) | **`0`** | `108` (`54.0%`) | 9 of 13 alerts on sdist tarballs, 4 of 169 on pure-Python wheels |
-| **Top PyPI Benign Holdout (`200` unseen) — `--second-opinion`** | **`7` (`3.5%`)** | `86` (`43.0%`) | **`0`** | `107` (`53.5%`) | **`0` newly added alerts**; out-of-sample Alert Youden's $J = +0.802$ |
-
-- **All `16/16` pre-registered predictions landed inside their pre-locked intervals** (`0` timeouts, `0` crashes across all 500 packages).
-- **Live Dec-2026 Emoji Variation Selector Smuggling (`U+FE00..FE0F` + `U+E0100..U+E01EF`):** Peels `40,005` invisible bytes (`10,025 B` 4-layer `<system_instructions>` prompt override hidden behind a single `🥰` in a `41,000 B` `README.md`) offline in **`17.76 ms`** (`0` false triggers across all 500 blind PyPI packages).
-
----
-
-## 历史多工具同台基线 (`v1.1.1`) / Historical Multi-Tool Sandbox Baseline (`v1.1.1`)
-
-![Mimi v1.1.2-rc6 Benchmark Comparison](./assets/mimi_benchmark_en.png)
+![Mimi v1.1.1 Benchmark Comparison](./assets/mimi_benchmark_en.png)
 
 All controlled benchmarks ran in private, internet-disabled (`enableInternet: False`) Linux containers against unmodified official wheels of **`PyCQA Bandit v1.9.4`**, **`Datadog GuardDog v3.2.0`** (54 YARA rules), **`zizmor v1.33.1`**, and **`Yelp detect-secrets v1.5.0`**.
 
@@ -125,14 +109,7 @@ GEMINI_API_KEY=... python mimi.py scan . --ai-triage gemini
 
 ---
 
-## 商业授权与协议声明 / Commercial Licensing & `Mimi-NC-1.0`
-
-- **Free for Noncommercial Use & 30-Day Enterprise Evaluation:** Personal use, classroom teaching, academic/independent research, and checking non-commercial open-source software are **free** under `Mimi-NC-1.0`. For-profit companies may evaluate Mimi free of charge for up to **30 days**.
-- **Commercial Licenses (Air-Gapped, Zero Telemetry):**
-  - **Team Commercial License (`$299 / year`, or `¥1,980 / year`, up to 25 engineers):** Unlimited internal private repositories, CI/CD pipelines, and AI-agent pre-install hooks.
-  - **Organization / OEM License (`$995+ / year`, or `¥6,800+ / year`):** Unlimited seats, organization-wide air-gapped runners, and commercial OEM embedding (corporate VAT invoicing supported via **广州格物塾科技有限公司 / Gewushu Technology Co., Ltd.**).
-  - **Team CI Onboarding & Trial Registration:** Evaluating Mimi in GitHub Actions / GitLab CI? Email **`2468686928myc@gmail.com`** from your work domain for `.so` binary baseline lockfile guidance, SARIF PR annotation setup, or trial compliance documentation.
-  - **Licensing & Invoices:** Contact **`2468686928myc@gmail.com`** (X: [`@mimi_guard`](https://x.com/mimi_guard) · ORCID: [`0009-0008-6129-8070`](https://orcid.org/0009-0008-6129-8070)).
+## 协议声明 / License
 
 本项目采用 **`Mimi Noncommercial License 1.0 (Mimi-NC-1.0)`**，全文见 [`LICENSE`](./LICENSE)。下面是摘要，以 `LICENSE` 原文为准：
 

@@ -36,11 +36,11 @@ v1.1.2-rc2、rc5、rc6 dev3 和本候选版（rc6）的核心指纹相同。写�
 | `PROMOTION_GATE.md` | `050d68979ae9f0e47941fe2393b4a2a992aa573eacd530cccb5bdf17c598f637` |
 | `RC5_NOTES.md` | `b349e8ca72f4b25c1b4ca19690d89d015fa0194456d5807c45671ba0d875137d` |
 | `RC6_NOTES.md` | `2d28158897699b82bd596f4d5d4551a2c2360f989ff5430efe855143da4fc9c2` |
-| `README.md` | `a65f9240ff30bb063bb3a1f63249759f1dfc864392930bc3acedc9d039e14a1e` |
+| `README.md` | `2f05147ae03f67a8d230487681090479237687b12a998c27ded4da51e040dc52` |
 | `SEMANTICS.md` | `26af2e8e37d5c6dfe68707986c1bbedf74c67f5a1463d75051ab11b4ac06e402` |
 | `ai.txt` | `4d2253cbef40b1177bc9ea5408cb974ee948798b215d90c10bfc2e5e3cd7debd` |
-| `assets/mimi_benchmark_en.png` | `9901e50a45fe2d2cebc11863e78e87494cba57bb27ad1c80edfcd390434c479f` |
-| `assets/mimi_benchmark_zh.png` | `ecb66e959d74773a1cfad964c7cf21198b0930f52e1547cf80b0d9eecc68f0af` |
+| `assets/mimi_benchmark_en.png` | `5a336363814ad17912ac189680cf89eef00e5a64d3c515f4214b8aee69421c4c` |
+| `assets/mimi_benchmark_zh.png` | `b62b7d87fe1145e715b2ea62d017eb21c42bd599c6ec010df660cf68ac1ed572` |
 | `bin/mimi.js` | `d1206b346541d4d598b5b92035d165d082e464820c9b28156d3e5dff6ca32741` |
 | `mimi.py` | `089ae1c40a2a8a6f858f6fa3e5ed17f46e0662bd001617b807ddbe00f1981df4` |
 | `package.json` | `39428fe9903f61603db393deb631f3cd07abc909c1955646cca8346066d8604a` |
